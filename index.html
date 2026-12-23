@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Caveat:wght@600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/styles.css" />
   <link rel="stylesheet" href="./assets/css/builder.css" />
   <script>
@@ -26,10 +26,8 @@
 
   <header class="top">
     <div class="top-in">
-      <a class="wordmark" href="#top" aria-label="sheafcut.florist home">
-        <span>sheafcut</span><span class="wordmark-tld">.florist</span>
-      </a>
-      <nav class="top-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="sheafcut.florist home">sheafcut</a>
+      <nav class="top-nav" aria-label="On this page">
         <a href="#website">What you get</a>
         <a href="#designs" data-open="designs">Designs</a>
         <a href="#builder">Bouquet builder</a>
@@ -38,13 +36,13 @@
       </nav>
       <div class="top-actions">
         <button type="button" class="top-signin" data-open="signin">Sign in</button>
-        <button type="button" class="btn btn-small btn-start" data-open="signup">Start free</button>
+        <button type="button" class="btn btn-small btn-light" data-open="signup">Start free</button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero with flanking swaying botanical stems & live interactive bouquet builder phone -->
+    <!-- Hero matching exact condensed typography, flanking viewport-edge stems, and interactive phone -->
     <section class="hb-hero" id="builder">
       <div class="hb-side hb-side-l" aria-hidden="true">
         <div class="hb-side-stem hb-side-1" data-stem="delphinium_blue"></div>
@@ -59,9 +57,8 @@
 
       <div class="wrap hb-hero-in">
         <div class="hb-hero-text hero-enter">
-          <p class="hb-kicker"><i></i>sheafcut.florist · For independent florists</p>
           <h1 class="display hb-title">Let customers <em>build their own bouquet.</em></h1>
-          <p class="hb-lead">They pick stems from the flowers you actually have in and see the arrangement come together live before ordering. It comes with your own florist shop website, ready to take orders.</p>
+          <p class="hb-lead">They pick stems from the flowers you have in and see the real bouquet, true to size, before they order. It comes with your own shop website, ready to take orders.</p>
           <div class="hb-cta">
             <button type="button" class="btn btn-start btn-big" data-open="signup">
               <span>Get your bouquet builder</span>
@@ -73,26 +70,28 @@
             </p>
           </div>
           <p class="hb-also">
-            <button type="button" data-open="studio"><b>Open full customizer (45+ flowers)</b></button> · <button type="button" data-open="embed">Already have a website? <b>Just add the builder</b></button>
+            <button type="button" data-open="embed">Already have a website? <b>Just add the builder</b></button>
+            <span class="hb-sep" aria-hidden="true">·</span>
+            <button type="button" data-open="studio"><b>Customize all 45+ stems</b></button>
           </p>
         </div>
 
         <div class="hb-demo">
           <p class="hb-try" aria-hidden="true">
             <span class="bp-scrawl">Try it</span>
-            <svg class="loop-arrow" viewBox="0 0 150 70" width="92" height="44" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="loop-arrow" viewBox="0 0 150 70" width="96" height="45" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 54C24 26 48 12 76 15c17 2 22 13 13 18-9 4-18-5-9-15 11-11 34-12 60-1"/>
               <path d="M122 6l19 11-14 17"/>
             </svg>
           </p>
-          <figure class="phone hb-phone" aria-label="Interactive bouquet builder demo">
+          <figure class="phone hb-phone" aria-label="Interactive bouquet builder in a sheafcut.florist demo shop">
             <div class="phone-screen" id="live-builder"></div>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- How it works (1 - 2 - 3) -->
+    <!-- For your customers: 3 steps -->
     <section class="sec hb-how" id="how">
       <div class="wrap">
         <div class="sec-head rv">
@@ -110,19 +109,19 @@
             </div>
             <span class="hb-n">1</span>
             <h3>Pick stem by stem</h3>
-            <p>From the flowers you have in stock, at your prices. A couple of peonies, some garden roses, and fresh eucalyptus.</p>
+            <p>From the flowers you have in, at your prices. A few peonies, some roses, a little eucalyptus.</p>
           </li>
 
           <li class="rv">
             <div class="hb-step-art hb-art-bunch" aria-hidden="true" id="step2-bouquet"></div>
             <span class="hb-n">2</span>
             <h3>See the real bouquet</h3>
-            <p>Every stem layers into a balanced, true-to-size bouquet preview in paper wrap or a clear vase. The price updates as they tap.</p>
+            <p>Every stem goes into a true-to-size picture, in a wrap or a vase. The price adds up as they go.</p>
           </li>
 
           <li class="rv">
             <div class="hb-step-art hb-art-recipe">
-              <div class="hb-recipe" role="group" aria-label="Interactive sample florist request card">
+              <div class="hb-recipe" role="group" aria-label="Interactive request as the florist receives it">
                 <p class="hb-recipe-head">
                   <b>Recipe</b>
                   <span id="rcp-demo-status">Waiting for you</span>
@@ -140,24 +139,24 @@
             </div>
             <span class="hb-n">3</span>
             <h3>You decide</h3>
-            <p>Every order arrives with its exact stem recipe. Accept it and arrange with confidence — or decline before anyone is charged.</p>
+            <p>Every request comes to you with the recipe. Accept it, and your driver collects the cash at the door.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Live in 5 minutes -->
+    <!-- For you: Full-bleed rounded Berry Panel -->
     <section class="sec hb-live" id="setup">
       <div class="wrap">
         <div class="hb-live-in">
           <div class="hb-live-head rv">
             <p class="eyebrow">For you</p>
             <h2 class="display h2 hb-h2">Live in 5 minutes.</h2>
-            <p class="lead">Your shop starts with the builder turned on and popular seasonal stems loaded in — just confirm the ones you stock and adjust your prices.</p>
+            <p class="lead">Your shop starts with the builder switched on and 45+ familiar flowers already in, each with a price you can change.</p>
             <ul class="hb-ticks">
               <li>
                 <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-                Only the flowers you tick, at your own prices
+                Only the flowers you tick, at your prices
               </li>
               <li>
                 <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -165,11 +164,11 @@
               </li>
               <li>
                 <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-                Set minimum and maximum bunch sizes (5 to 30 stems)
+                How small or big a bunch can be, say 5 to 30 stems
               </li>
               <li>
                 <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-                Zero commission on every bouquet sold
+                No commission on what they order
               </li>
             </ul>
           </div>
@@ -179,21 +178,21 @@
               <span class="hb-n">1</span>
               <div>
                 <h3>Start free</h3>
-                <p>Sign up with your email in seconds. No credit card, no lock-in contract.</p>
+                <p>Sign up with your email. No card, no contract.</p>
               </div>
             </li>
             <li class="rv">
               <span class="hb-n">2</span>
               <div>
-                <h3>Pick your flowers</h3>
-                <p>Choose from our illustrated stem library, set prices, and pick paper wraps or vases.</p>
+                <h3>Make it your flowers</h3>
+                <p>Tick the stems you sell and check the prices.</p>
               </div>
             </li>
             <li class="rv">
               <span class="hb-n">3</span>
               <div>
                 <h3>Open your shop</h3>
-                <p>Add your delivery postcodes and payment options. Confirm your email and you’re ready for orders.</p>
+                <p>Say where you deliver and how customers pay. Then type the code from your email, and you’re open.</p>
               </div>
             </li>
             <li class="hb-live-go rv">
@@ -201,7 +200,7 @@
                 <span>Get your bouquet builder</span>
                 <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
-              <p class="hb-note" data-price-note>7 days free, then ₹819 a month.</p>
+              <p class="hb-note" data-price-note>7 days free, then ₹819 a month. No card needed. No commission.</p>
             </li>
           </ol>
         </div>
@@ -214,7 +213,7 @@
         <div class="sec-head rv">
           <p class="eyebrow">It comes with everything else</p>
           <h2 class="display h2 hb-h2">And a whole shop website around it.</h2>
-          <p class="lead">The builder lives on your own florist website, backed by everything needed to take orders, print work sheets, and deliver on time. All in one flat price.</p>
+          <p class="lead">The builder sits on your own florist website, with everything behind it to take orders and get them out of the door. All in the one price.</p>
         </div>
 
         <ul class="hb-cards">
@@ -229,7 +228,6 @@
                   <div class="mini-site ms-ink"><div class="mini-site-bar"><i></i><i></i><i></i></div><div class="mini-site-body"><b>Nocturne</b><span>Luxury evening</span></div></div>
                   <div class="mini-site ms-blush"><div class="mini-site-bar"><i></i><i></i><i></i></div><div class="mini-site-body"><b>Blush Note</b><span>Wedding florals</span></div></div>
                   <div class="mini-site ms-linen"><div class="mini-site-bar"><i></i><i></i><i></i></div><div class="mini-site-body"><b>Linen Press</b><span>Daily stems</span></div></div>
-                  <!-- Duplicate for seamless loop -->
                   <div class="mini-site ms-putty"><div class="mini-site-bar"><i></i><i></i><i></i></div><div class="mini-site-body"><b>Putty</b><span>Minimal florist</span></div></div>
                   <div class="mini-site ms-berry"><div class="mini-site-bar"><i></i><i></i><i></i></div><div class="mini-site-body"><b>Berry House</b><span>Editorial studio</span></div></div>
                   <div class="mini-site ms-sage"><div class="mini-site-bar"><i></i><i></i><i></i></div><div class="mini-site-body"><b>Sage Room</b><span>Wild garden</span></div></div>
@@ -240,7 +238,7 @@
               </div>
             </div>
             <h3>Website designs made for florists.</h3>
-            <p>Ready-made layouts built specifically for flower shops. Switch themes whenever your season changes.</p>
+            <p>Ready-made designs to choose from. Change your mind any time.</p>
             <button type="button" class="hb-card-link" data-open="designs">
               See the designs
               <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -248,7 +246,7 @@
           </li>
 
           <!-- Card 2: Mobile checkout -->
-          <li class="hb-card rv">
+          <li class="hb-card hb-card-orders rv">
             <div class="hb-card-art">
               <div class="mock-checkout" aria-label="Interactive checkout preview">
                 <p class="mc-head">Delivery date</p>
@@ -263,12 +261,12 @@
                 <div class="mc-btn">Confirm bouquet order</div>
               </div>
             </div>
-            <h3>Orders come in while you’re at the bench.</h3>
-            <p>Customers pick a bouquet, a delivery date, and a card message on their phone. You receive every detail cleanly.</p>
+            <h3>Orders come in while you're at the bench.</h3>
+            <p>Customers pick a bouquet, a day and a card message, and pay. You get the order with everything you need to make it.</p>
           </li>
 
           <!-- Card 3: Today dashboard -->
-          <li class="hb-card rv">
+          <li class="hb-card hb-card-today rv">
             <div class="hb-card-art">
               <div class="mock-today">
                 <div class="mt-head"><b>Today · Friday</b><span>On schedule</span></div>
@@ -283,11 +281,11 @@
               </div>
             </div>
             <h3>Your whole day on one page.</h3>
-            <p>Each morning see what needs arranging, which bouquets go on the van, who’s collecting, and which cards need writing.</p>
+            <p>Each morning you see what to make, what goes out for delivery, who is collecting and which cards to write.</p>
           </li>
 
           <!-- Card 4: Print sheets -->
-          <li class="hb-card rv">
+          <li class="hb-card hb-card-print rv">
             <div class="hb-card-art">
               <div class="mock-print" aria-hidden="true">
                 <div class="mp-sheet mp-1"><h4>Labels</h4><i></i><i></i><i></i><i></i><i></i></div>
@@ -296,11 +294,11 @@
               </div>
             </div>
             <h3>Print the whole day in one go.</h3>
-            <p>Order sheets, handwritten card messages, box address labels, and your driver’s run sheet — formatted automatically.</p>
+            <p>Order sheets, card messages, address labels and the driver’s run sheet.</p>
           </li>
 
           <!-- Card 5: Driver round -->
-          <li class="hb-card rv">
+          <li class="hb-card hb-card-round rv">
             <div class="hb-card-art">
               <div class="mock-round" aria-label="Interactive driver delivery round">
                 <div class="mr-stop"><span class="mr-num">1</span><div class="mr-info"><b>A. Sharma</b><span>14 Park Lane</span></div><button type="button" class="mr-btn done">Delivered ✓</button></div>
@@ -308,12 +306,12 @@
                 <div class="mr-stop"><span class="mr-num">3</span><div class="mr-info"><b>K. Nair</b><span>9 Lily Court</span></div><button type="button" class="mr-btn">Deliver</button></div>
               </div>
             </div>
-            <h3>The round, on your driver’s phone.</h3>
-            <p>Stops ordered neatly with directions and quick-call buttons. Tap Delivered and snap a doorstep photo for peace of mind.</p>
+            <h3>The round, on your driver's phone.</h3>
+            <p>Stops in order, with directions and a call button. Your driver taps Delivered and takes a photo, so you know it arrived.</p>
           </li>
 
           <!-- Card 6: Studio photo animated wipe switcher -->
-          <li class="hb-card rv">
+          <li class="hb-card hb-card-studio rv">
             <div class="hb-card-art">
               <div class="mock-studio" id="studio-stage">
                 <span class="ms-label" id="studio-label">Studio backdrops</span>
@@ -330,7 +328,7 @@
               </div>
             </div>
             <h3>Turn a phone photo into a studio photo.</h3>
-            <p>Snap a bouquet on your workbench. Sheafcut drops in your matching shop backdrop so every listing looks cohesive and crisp.</p>
+            <p>Photograph a bouquet anywhere, even on a messy workbench. sheafcut.florist replaces the background with your shop’s setting, so all your product photos match.</p>
           </li>
         </ul>
 
@@ -338,19 +336,19 @@
           <p class="hb-also-h">Also included</p>
           <ul class="hb-chips">
             <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/></svg>Customers</li>
-            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9.5 6 12 2.5 14.5 6 12 9.5z"/></svg>Weddings & events</li>
-            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/></svg>Subscriptions</li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9.5 6 12 2.5 14.5 6 12 9.5z"/></svg>Weddings and events</li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/></svg>Flower subscriptions</li>
             <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z"/></svg>Reminders</li>
             <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6V3zM9 12h6M9 16h6"/></svg>Invoices</li>
             <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg>Reports</li>
             <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8L3 12z"/></svg>Discount codes</li>
             <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 11l9 9"/></svg>Staff logins</li>
-            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5-5.5-2L10 8.5z"/></svg>AI assistant</li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5-5.5-2L10 8.5z"/></svg>An assistant</li>
             <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4V5z"/></svg>Help chat</li>
-            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>Custom domain</li>
-            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Data export</li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>Your own web address</li>
+            <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Your data is yours</li>
           </ul>
-          <p class="hb-move">Already have a shop elsewhere? We help you switch cleanly.</p>
+          <p class="hb-move">Already have a website? We help you switch.</p>
         </div>
       </div>
     </section>
@@ -380,10 +378,10 @@
         <div class="price-text rv">
           <p class="eyebrow">The price</p>
           <h2 class="display h2"><span data-price-monthly>₹819</span> a month. No commission.</h2>
-          <p class="lead">The same flat rate during Valentine’s rush as on a quiet Tuesday. We never take a percentage cut of your flower orders.</p>
+          <p class="lead">It costs the same in your busiest week as in your quietest. We don’t take a percentage of your orders.</p>
           <div class="currency-switch" role="group" aria-label="Choose currency">
             <button type="button" class="on" data-currency="INR">INR ₹</button>
-            <button type="button" data-currency="GBP">GBP £</button>
+            <button type="button" class="GBP" data-currency="GBP">GBP £</button>
             <button type="button" data-currency="USD">USD $</button>
           </div>
         </div>
@@ -392,11 +390,11 @@
           <div class="price-main">
             <p class="price-free">7 days free, from the day you open</p>
             <p class="price-big"><span class="display" data-price-monthly>₹819</span> a month</p>
-            <p class="price-yearly">Or <span data-price-yearly>₹8,190</span> a year if paid yearly — two months free.</p>
+            <p class="price-yearly">Or <span data-price-yearly>₹8,190</span> a year if you pay yearly: two months free.</p>
             <ul class="price-promises">
               <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No commission on your sales</li>
               <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No setup fee, no contract</li>
-              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cancel anytime, keep your data</li>
+              <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cancel any time</li>
             </ul>
             <button type="button" class="btn btn-start btn-big" data-open="signup">
               <span>Start free for 7 days</span>
@@ -409,15 +407,15 @@
             <p><strong>Everything is included:</strong></p>
             <ul>
               <li>Your shop website in florist-ready designs</li>
-              <li>Live stem-by-stem bouquet builder</li>
-              <li>Online orders, delivery zones & date picker</li>
-              <li>Cash on delivery, bank transfer & card payments</li>
-              <li>Printing, card messages & driver’s round</li>
-              <li>Weddings, subscriptions & reminders</li>
-              <li>Invoices, reports & discount codes</li>
-              <li>Staff logins, help chat & AI assistant</li>
+              <li>Live stem-by-stem bouquet builder (45+ stems)</li>
+              <li>Online orders, delivery areas and a date picker</li>
+              <li>Card payments, pay in shop and bank transfer</li>
+              <li>Printing, labels and the delivery round</li>
+              <li>Weddings, subscriptions and reminders</li>
+              <li>Invoices, reports and discount codes</li>
+              <li>Staff logins, help chat and the assistant</li>
             </ul>
-            <p class="price-fine">Card payments go straight to your own bank account via your payment provider, who charge their standard processing fee. sheafcut.florist takes nothing.</p>
+            <p class="price-fine">Card payments go straight to your bank through your payment provider, who charge their own small fee per payment. sheafcut.florist never takes a cut.</p>
             <p class="more-about"><button type="button" data-open="calculator">Try the free bouquet price calculator</button></p>
           </div>
         </div>
@@ -442,42 +440,42 @@
         <div class="faq-head rv">
           <p class="eyebrow">Questions</p>
           <h2 class="display h2">Good to know.</h2>
-          <p>Something else on your mind? Open the help chat in the corner or email us at hello@sheafcut.florist.</p>
+          <p>Something else on your mind? Start free and ask us in the help chat.</p>
           <p class="more-about"><button type="button" data-open="embed">Already have a website? See embed options</button></p>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item" open>
+          <details class="faq-item">
             <summary><span>Do I have to make every bouquet?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>No. Every custom bouquet arrives as a request with its exact stem recipe. Accept and the order proceeds; decline and the customer isn’t charged.</p>
+            <p>No. Each one arrives as a request with its recipe. Accept and the customer pays. Decline, or leave it, and they aren’t charged.</p>
           </details>
           <details class="faq-item">
-            <summary><span>Will the bouquet look like the preview?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>It acts as a true-to-size guide showing every stem layered inside the chosen wrap or vase. Because every bunch is tied by hand, each one stays naturally unique.</p>
+            <summary><span>Will the bouquet look like the picture?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>It's a close guide. The picture uses a true-to-size image of every stem, in the wrap or vase they chose. You still arrange each bunch by hand, so no two are exactly alike.</p>
           </details>
           <details class="faq-item">
-            <summary><span>What happens when a flower runs out?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>Toggle it off and it vanishes from your live bouquet builder immediately. Customers can only ever choose stems you actually have in the cooler.</p>
+            <summary><span>What if a flower runs out?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Switch it off and it leaves the builder straight away. Customers can only choose the stems you offer.</p>
           </details>
           <details class="faq-item">
-            <summary><span>Already have a website — can I just add the builder?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>Yes! Embed the bouquet builder directly on Shopify, WooCommerce, Squarespace, or Webflow with a single snippet.</p>
+            <summary><span>Which flowers can I offer?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Choose from 45+ flower stems in sheafcut.florist's library: peonies, roses, ranunculus, tulips, hydrangeas, sunflowers, dahlias, lilies, delphiniums, snapdragons, cosmos and foliage.</p>
           </details>
           <details class="faq-item">
-            <summary><span>Do you take a commission on sales?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>Never. You pay one predictable monthly price whether you handle 5 orders a week or 500 on Valentine’s Day.</p>
+            <summary><span>I already have a website. Can I just add the builder?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Yes. The bouquet builder also works on its own, on the website you already have, including Shopify and WooCommerce.</p>
           </details>
           <details class="faq-item">
-            <summary><span>Can I keep my own web address?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>Yes — point your existing domain straight at sheafcut.florist, or use a free address like yourshop.sheafcut.florist while keeping your current email untouched.</p>
+            <summary><span>What happens after the 7 free days?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>It's ₹819 a month. The 7 free days start when you open your shop, so take your time setting up. We'll ask for card details before they end, and you won't be charged before then.</p>
           </details>
           <details class="faq-item">
-            <summary><span>Is there a contract?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>No contract and no setup fee. Pay monthly and cancel anytime, with full exports of your orders, customers, and product catalog.</p>
+            <summary><span>Do you take a cut of my sales?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>No, never. You pay one monthly price, however busy you get. sheafcut.florist takes nothing.</p>
           </details>
           <details class="faq-item">
-            <summary><span>Does it work smoothly on phones?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>Yes — built phone-first so customers can compose bouquets with their thumbs while florists and drivers run the entire day from mobile.</p>
+            <summary><span>Can I keep my web address?</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Yes. Point your own web address at your sheafcut.florist shop and customers find you in the same place. Or use a free address like yourshop.sheafcut.florist.</p>
           </details>
         </div>
       </div>
@@ -523,7 +521,7 @@
           <ul>
             <li><button type="button" data-open="calculator">Bouquet price calculator</button></li>
             <li><button type="button" data-open="embed">Builder embed snippet</button></li>
-            <li><a href="#builder">Live stem studio</a></li>
+            <li><button type="button" data-open="studio">Full 45+ flower studio</button></li>
           </ul>
         </nav>
         <nav class="foot-group" aria-labelledby="foot-florists">
@@ -545,9 +543,9 @@
         <nav class="foot-group" aria-labelledby="foot-legal">
           <h2 class="foot-h" id="foot-legal">sheafcut.florist</h2>
           <ul>
-            <li><a href="#questions">Terms overview</a></li>
-            <li><a href="#questions">Privacy first</a></li>
-            <li><a href="#questions">Zero commission promise</a></li>
+            <li><a href="#questions">Terms</a></li>
+            <li><a href="#questions">Privacy</a></li>
+            <li><a href="#questions">Zero commission</a></li>
           </ul>
         </nav>
       </div>
@@ -570,12 +568,12 @@
         <details class="foot-lang">
           <summary>
             <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
-            <span id="lang-label">English</span>
+            <span id="lang-label">English (UK)</span>
           </summary>
           <ul>
-            <li><button type="button" aria-current="true">English</button></li>
-            <li><button type="button">English (UK)</button></li>
+            <li><button type="button" aria-current="true">English (UK)</button></li>
             <li><button type="button">English (US)</button></li>
+            <li><button type="button">English (India)</button></li>
             <li><button type="button">Español</button></li>
             <li><button type="button">Français</button></li>
             <li><button type="button">Deutsch</button></li>
@@ -587,10 +585,10 @@
       </div>
     </div>
 
-    <p class="wrap foot-copy">© 2026 sheafcut.florist. Crafted for independent florists.</p>
+    <p class="wrap foot-copy">© 2026 sheafcut.florist. For independent florists.</p>
 
     <!-- Pointer-reactive flower meadow -->
-    <a class="ff-home" href="#builder" aria-label="Back to bouquet builder">
+    <a class="ff-home" href="#builder" aria-label="sheafcut.florist home">
       <div class="ff-meadow" id="ff-meadow" aria-hidden="true">
         <p class="ff-mark">sheafcut</p>
       </div>
@@ -606,24 +604,24 @@
   </div>
 
   <!-- Floating AI Helper Chat -->
-  <button type="button" class="bh-launch" id="bh-launch" aria-label="Open help chat">
-    <span>Ask a question</span>
-    <span class="bh-launch-badge">Assistant</span>
+  <button type="button" class="bh-launch" id="bh-launch" aria-label="Ask a question">
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg>
+    <span class="bh-launch-text">Ask a question</span>
   </button>
 
   <section class="bh-panel" id="bh-panel" hidden aria-label="Sheafcut help assistant">
     <div class="bh-head">
       <div class="bh-titles">
         <span class="bh-title">Ask sheafcut</span>
-        <span class="bh-badge">Helper</span>
+        <span class="bh-badge">Assistant</span>
       </div>
       <button type="button" class="bh-close" id="bh-close" aria-label="Close chat">
         <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <p class="bh-disclosure">Instant answers from sheafcut.florist product facts. Please don’t enter payment details.</p>
+    <p class="bh-disclosure">Instant answers from sheafcut.florist facts. Please don’t enter payment details.</p>
     <div class="bh-log" id="bh-log">
-      <div class="bh-msg bh-msg-ai">Hi! I’m the sheafcut.florist helper. Ask about pricing, custom domains, payments, or running out of stems.</div>
+      <div class="bh-msg bh-msg-ai">Hello! I’m the sheafcut.florist assistant. Ask about the price, setting up, payments, or customizing all 45+ flower stems.</div>
       <div class="bh-chips">
         <button type="button" class="bh-chip">What does it cost?</button>
         <button type="button" class="bh-chip">Can I keep my domain?</button>

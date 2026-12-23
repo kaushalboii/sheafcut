@@ -1,4 +1,4 @@
-/* Sheafcut Florist — Interactive App, 45+ Real-Flower Builder, Animations & Modals */
+/* Sheafcut Florist — Interactive App, Exact Phone Bouquet Builder & 45-Stem Studio */
 (function () {
   'use strict';
 
@@ -6,9 +6,9 @@
 
   /* --- Currency Config ---------------------------------------------------------------------- */
   const CURRENCIES = {
-    INR: { symbol: '₹', rate: 1, monthly: '₹819', yearly: '₹8,190', freeNote: '7 days free, then ₹819 a month.' },
-    GBP: { symbol: '£', rate: 0.036, monthly: '£29', yearly: '£290', freeNote: '7 days free, then £29 a month.' },
-    USD: { symbol: '$', rate: 0.045, monthly: '$35', yearly: '$350', freeNote: '7 days free, then $35 a month.' }
+    INR: { symbol: '₹', rate: 1, monthly: '₹819', yearly: '₹8,190', freeNote: '7 days free, then ₹819 a month. No card needed. No commission.' },
+    GBP: { symbol: '£', rate: 0.036, monthly: '£29', yearly: '£290', freeNote: '7 days free, then £29 a month. No card needed. No commission.' },
+    USD: { symbol: '$', rate: 0.045, monthly: '$35', yearly: '$350', freeNote: '7 days free, then $35 a month. No card needed. No commission.' }
   };
   let activeCurrency = 'INR';
 
@@ -24,33 +24,30 @@
     document.querySelectorAll('[data-stem]').forEach(el => {
       const id = el.getAttribute('data-stem');
       const eager = !!el.closest('.hb-hero');
-      el.innerHTML = renderStemImg(id, { eager, sizes: '(min-width: 1000px) 220px, 140px' });
+      el.innerHTML = renderStemImg(id, { eager, sizes: '(min-width: 1000px) 230px, 150px' });
     });
 
-    // Step 2 live bouquet preview
     const step2 = document.getElementById('step2-bouquet');
     if (step2) {
       step2.innerHTML = renderBouquetHTML({
-        peony_pink: 2,
-        rose_blush: 4,
+        peony_pink: 3,
+        rose_blush: 5,
         ranunculus_white: 3,
         eucalyptus_green: 3
-      }, { wrap: 'wrap_ivory', seed: 108 });
+      }, { wrap: 'wrap_ivory', ribbonColor: '#93a189', seed: 108 });
     }
 
-    // Card 6 studio backdrops with same bouquet
     const studioRecipe = {
       peony_coral: 2,
-      rose_peach: 3,
-      ranunculus_white: 2,
+      rose_peach: 4,
+      ranunculus_white: 3,
       cosmos_pink: 2,
       eucalyptus_green: 3
     };
     document.querySelectorAll('[data-studio-bq]').forEach(el => {
-      el.innerHTML = renderBouquetHTML(studioRecipe, { wrap: 'wrap_ivory', seed: 77 });
+      el.innerHTML = renderBouquetHTML(studioRecipe, { wrap: 'wrap_ivory', ribbonColor: '#93a189', seed: 77 });
     });
 
-    // Footer 35-stem interactive pointer-reactive meadow
     const meadow = document.getElementById('ff-meadow');
     if (meadow) {
       const meadowDefs = [
@@ -71,7 +68,6 @@
         ['lily_pink', 84, 74, 1, 6.9],
         ['tulip_pink', 90, 72, 1, 9.4],
         ['rose_peach', 95, 64, 1, 7.5],
-        // Foreground stems crossing the big sheafcut mark
         ['eucalyptus_olive', 2, 96, 0, 9.8],
         ['peony_pink', 6, 40, 0, 7.8],
         ['ranunculus_white', 12, 26, 0, 6.5],
@@ -95,48 +91,48 @@
         const imgWrap = document.createElement('div');
         imgWrap.className = 'ff-stem' + (back ? ' is-back' : '');
         imgWrap.style.cssText = `--x:${x}%;--h:${h}%;--i:${i};--s:${s}s`;
-        imgWrap.innerHTML = renderStemImg(id, { thumb: !back ? false : true, sizes: '180px' });
+        imgWrap.innerHTML = renderStemImg(id, { thumb: back === 1, sizes: '180px' });
         meadow.appendChild(imgWrap);
       });
     }
   }
 
-  /* --- Live Interactive Bouquet Builder (45 Real Stems) ------------------------------------- */
+  /* --- Live Interactive Bouquet Builder (Exact Minimal Phone UI + 45 Real Stems) ------------- */
   const PRESETS = {
     blush: {
       name: 'Blush',
       wrap: 'wrap_ivory',
-      ribbon: '#8f1d45',
+      ribbon: '#93a189',
       seed: 4242,
-      stems: { peony_pink: 2, rose_blush: 4, ranunculus_white: 3, hydrangea_pink: 1, eucalyptus_green: 3 }
+      stems: { rose_blush: 7, ranunculus_pink: 3, peony_pink: 3, ranunculus_white: 3, eucalyptus_green: 4 }
     },
     sunset: {
       name: 'Sunset',
       wrap: 'wrap_kraft',
-      ribbon: '#6e1335',
+      ribbon: '#7e1a3d',
       seed: 2026,
-      stems: { peony_coral: 2, rose_peach: 4, ranunculus_orange: 3, tulip_orange: 2, dahlia_peach: 2, eucalyptus_olive: 3 }
+      stems: { rose_peach: 5, peony_coral: 3, ranunculus_orange: 3, tulip_orange: 2, dahlia_peach: 2, eucalyptus_olive: 3 }
     },
     meadow: {
       name: 'Meadow',
       wrap: 'vase_glass',
       ribbon: '#1f6b48',
       seed: 8811,
-      stems: { delphinium_blue: 2, cosmos_pink: 3, snapdragon_pink: 2, ranunculus_pink: 2, hydrangea_blue: 1, eucalyptus_emerald: 3 }
+      stems: { delphinium_blue: 2, cosmos_pink: 4, snapdragon_pink: 2, ranunculus_pink: 3, hydrangea_blue: 2, eucalyptus_emerald: 3 }
     },
     sunny: {
       name: 'Sunflower',
       wrap: 'wrap_kraft',
       ribbon: '#d45a28',
       seed: 5511,
-      stems: { sunflower_gold: 3, rose_yellow: 3, dahlia_gold: 2, tulip_yellow: 2, eucalyptus_olive: 3 }
+      stems: { sunflower_gold: 4, rose_yellow: 4, dahlia_gold: 2, tulip_yellow: 2, eucalyptus_olive: 3 }
     },
     ivory: {
       name: 'White',
       wrap: 'wrap_berry',
       ribbon: '#ffdbe4',
       seed: 9012,
-      stems: { peony_white: 3, ranunculus_white: 3, lily_white: 2, hydrangea_white: 1, eucalyptus_green: 3 }
+      stems: { peony_white: 4, ranunculus_white: 5, lily_white: 2, hydrangea_white: 2, eucalyptus_green: 3 }
     }
   };
 
@@ -150,10 +146,10 @@
   ];
 
   const RIBBONS = [
+    { color: '#93a189', label: 'Sage' },
     { color: '#8f1d45', label: 'Berry' },
     { color: '#161412', label: 'Charcoal' },
     { color: '#d87093', label: 'Rose' },
-    { color: '#1f6b48', label: 'Forest' },
     { color: '#d48c46', label: 'Honey' },
     { color: '#f3ece4', label: 'Ivory' }
   ];
@@ -175,9 +171,22 @@
     seed: PRESETS.blush.seed,
     category: 'all',
     search: '',
+    sheet: null, // null | 'presets' | 'wrap'
     recipe: { ...PRESETS.blush.stems },
+    history: [],
     lastAdded: null
   };
+
+  function snapshot() {
+    builderState.history.push({
+      recipe: { ...builderState.recipe },
+      wrap: builderState.wrap,
+      ribbon: builderState.ribbon,
+      preset: builderState.preset,
+      seed: builderState.seed
+    });
+    if (builderState.history.length > 25) builderState.history.shift();
+  }
 
   function getTotalStems() {
     return Object.values(builderState.recipe).reduce((a, b) => a + b, 0);
@@ -225,123 +234,127 @@
     }).join('');
   }
 
+  function renderPhoneSheetHTML() {
+    if (!builderState.sheet) return '<div class="bld-sheet" hidden></div>';
+    if (builderState.sheet === 'wrap') {
+      return `
+        <div class="bld-sheet">
+          <div class="bld-sheet-head">
+            <span>Wrap, vase & ribbon</span>
+            <button type="button" class="bld-sheet-close" data-sheet-close aria-label="Close">×</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${WRAPS.map(w => `
+              <button type="button" class="bld-wrap-btn${builderState.wrap === w.id ? ' on' : ''}" data-wrap="${w.id}">
+                <i style="background:${w.swatch}"></i>${w.label}
+              </button>`).join('')}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+            <span style="font-size:11.5px;font-weight:700;color:var(--ink-2)">Ribbon:</span>
+            ${RIBBONS.map(r => `
+              <button type="button" class="rib-dot${builderState.ribbon === r.color ? ' on' : ''}" data-ribbon="${r.color}" style="background:${r.color}" title="${r.label}" aria-label="${r.label} ribbon"></button>`).join('')}
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="bld-sheet">
+        <div class="bld-sheet-head">
+          <span>Presets & all 45 flowers</span>
+          <button type="button" class="bld-sheet-close" data-sheet-close aria-label="Close">×</button>
+        </div>
+        <div class="bld-presets">
+          ${Object.entries(PRESETS).map(([k, p]) =>
+            `<button type="button" class="bld-preset-btn${builderState.preset === k ? ' on' : ''}" data-preset="${k}">${p.name}</button>`
+          ).join('')}
+          <button type="button" class="bld-preset-btn" data-bld-action="expand" style="border-color:var(--berry);color:var(--berry)">Full studio ↗</button>
+        </div>
+        <div class="bld-cats">
+          ${CATEGORIES.map(([id, label]) =>
+            `<button type="button" class="bld-cat${builderState.category === id ? ' on' : ''}" data-cat="${id}">${label}</button>`
+          ).join('')}
+        </div>
+        <div class="bld-sheet-grid">${renderStemCardsHTML(getFilteredStems())}</div>
+      </div>`;
+  }
+
   function renderBuilderUI() {
     const mount = document.getElementById('live-builder');
     if (!mount) return;
     const totalStems = getTotalStems();
     const totalINR = getTotalINR();
-    const filtered = getFilteredStems();
 
-    const activeSearch = mount.querySelector('.bld-search') === document.activeElement;
-    const caret = activeSearch ? mount.querySelector('.bld-search').selectionStart : null;
+    // Order strip so active stems are first, then remaining 45 varieties
+    const orderedStems = [...STEMS].sort((a, b) => {
+      const qa = builderState.recipe[a.id] || 0;
+      const qb = builderState.recipe[b.id] || 0;
+      if ((qa > 0) !== (qb > 0)) return qa > 0 ? -1 : 1;
+      return qb - qa;
+    });
+
+    const stripEl = mount.querySelector('.bld-strip');
+    const prevScroll = stripEl ? stripEl.scrollLeft : 0;
 
     mount.innerHTML = `
       <div class="bld-app">
-        <div class="bld-topbar">
-          <div class="bld-shop"><span>sheafcut</span> <small style="font-weight:500;color:var(--ink-3)">studio</small></div>
-          <div class="bld-top-btns">
-            <button type="button" class="bld-icon-btn bld-expand-btn" data-bld-action="expand" title="Open full studio">Expand ↗</button>
-            <button type="button" class="bld-icon-btn" data-bld-action="shuffle" title="Randomize">Shuffle</button>
-            <button type="button" class="bld-icon-btn" data-bld-action="clear" title="Clear">Clear</button>
-          </div>
+        <div class="bld-top-summary">
+          <span>${totalStems} stem${totalStems === 1 ? '' : 's'} · ${fmtMoney(totalINR)}</span>
+          <button type="button" class="bld-expand-pill" data-bld-action="expand" title="Customize all 45 flowers">45 stems ↗</button>
         </div>
         <div class="bld-canvas">
-          <div class="bld-presets">
-            ${Object.entries(PRESETS).map(([k, p]) =>
-              `<button type="button" class="bld-preset-btn${builderState.preset === k ? ' on' : ''}" data-preset="${k}">${p.name}</button>`
-            ).join('')}
-          </div>
-          <span class="bld-badge-count">${totalStems} stem${totalStems === 1 ? '' : 's'}</span>
           ${renderBouquetHTML(builderState.recipe, {
             wrap: builderState.wrap,
             ribbonColor: builderState.ribbon,
             fullness: builderState.fullness,
             seed: builderState.seed,
-            animateId: builderState.lastAdded
+            animateId: builderState.lastAdded,
+            interactive: true
           })}
+          <button type="button" class="bld-canvas-btn bld-undo-btn" data-bld-action="undo" ${builderState.history.length === 0 ? 'disabled' : ''} aria-label="Undo last change" title="Undo">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          </button>
+          <button type="button" class="bld-canvas-btn bld-shuffle-btn" data-bld-action="shuffle" aria-label="Shuffle bouquet" title="Shuffle bouquet">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          </button>
         </div>
-        <div class="bld-wraps" aria-label="Choose wrap or vase">
-          ${WRAPS.map(w => `
-            <button type="button" class="bld-wrap-btn${builderState.wrap === w.id ? ' on' : ''}" data-wrap="${w.id}">
-              <i style="background:${w.swatch}"></i>${w.label}
-            </button>
-          `).join('')}
+        <p class="bld-hint">Tap a flower in the bouquet to take it out</p>
+        <div class="bld-strip" aria-label="Pick flower stems">
+          ${orderedStems.map(s => {
+            const qty = builderState.recipe[s.id] || 0;
+            return `
+              <div class="bld-circle-item${qty > 0 ? ' has-qty' : ''}">
+                ${qty > 0 ? `<button type="button" class="bld-minus-badge" data-dec="${s.id}" aria-label="Remove ${s.name}">−</button><span class="bld-qty-badge">${qty}</span>` : ''}
+                <button type="button" class="bld-circle-btn" data-inc="${s.id}" title="Add ${s.name} (${fmtMoney(s.price)})">
+                  ${renderStemThumbImg(s.id)}
+                </button>
+                <span class="bld-circle-name">${s.name}</span>
+              </div>`;
+          }).join('')}
         </div>
-        <div class="bld-search-row">
-          <input type="search" class="bld-search" placeholder="Search 45+ stems (peony, lily, sunflower…)" value="${builderState.search.replace(/"/g, '&quot;')}" aria-label="Search flower stems" />
-        </div>
-        <div class="bld-cats" aria-label="Filter stems">
-          ${CATEGORIES.map(([id, label]) =>
-            `<button type="button" class="bld-cat${builderState.category === id ? ' on' : ''}" data-cat="${id}">${label}</button>`
-          ).join('')}
-        </div>
-        <div class="bld-list">${renderStemCardsHTML(filtered)}</div>
-        <div class="bld-foot">
-          <div class="bld-price">
-            <small>${totalStems < 5 && totalStems > 0 ? 'Min 5 recommended' : 'Guide total'}</small>
-            <strong>${fmtMoney(totalINR)}</strong>
-          </div>
-          <button type="button" class="bld-order-btn" data-bld-action="request" ${totalStems === 0 ? 'disabled' : ''}>Request bouquet</button>
+        ${renderPhoneSheetHTML()}
+        <div class="bld-dock">
+          <button type="button" class="bld-dock-circle${builderState.sheet === 'presets' ? ' on' : ''}" data-sheet-toggle="presets" aria-label="Presets and flower categories" title="Presets & all 45 flowers">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 0 1 3 3c0 1.4-1 2.4-2 3 1.4-.5 3-.2 4 1a3 3 0 0 1-2.5 5c-.7 0-1.4-.3-2-.7.6 1 .8 2.3.2 3.5a3 3 0 0 1-5.4 0c-.6-1.2-.4-2.5.2-3.5-.6.4-1.3.7-2 .7a3 3 0 0 1-2.5-5c1-1.2 2.6-1.5 4-1-1-.6-2-1.6-2-3a3 3 0 0 1 3-3z"/></svg>
+          </button>
+          <button type="button" class="bld-dock-cta" data-bld-action="request" ${totalStems === 0 ? 'disabled' : ''}>Request this bouquet</button>
+          <button type="button" class="bld-dock-circle${builderState.sheet === 'wrap' ? ' on' : ''}" data-sheet-toggle="wrap" aria-label="Choose wrap or vase" title="Wrap, vase & ribbon">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 4c2.5 2 3.5 5.5 2.5 10-.6 2.5-2.5 4-5.5 4s-4.9-1.5-5.5-4C5.5 12.5 6.5 9 9 7L8 3z"/></svg>
+          </button>
         </div>
       </div>`;
+
     builderState.lastAdded = null;
+    const newStrip = mount.querySelector('.bld-strip');
+    if (newStrip && prevScroll) newStrip.scrollLeft = prevScroll;
 
-    if (activeSearch) {
-      const inp = mount.querySelector('.bld-search');
-      if (inp) {
-        inp.focus();
-        if (caret !== null) inp.setSelectionRange(caret, caret);
-      }
-    }
-
-    // Also refresh expanded studio modal if currently open
     if (document.getElementById('studio-customizer-root')) {
       renderExpandedStudio();
     }
   }
 
-  function handleBuilderAction(btn) {
-    if (btn.dataset.preset) {
-      const p = PRESETS[btn.dataset.preset];
-      builderState.preset = btn.dataset.preset;
-      builderState.wrap = p.wrap;
-      builderState.ribbon = p.ribbon;
-      builderState.seed = p.seed;
-      builderState.recipe = { ...p.stems };
-      renderBuilderUI();
-      return true;
-    }
-    if (btn.dataset.wrap) {
-      builderState.wrap = btn.dataset.wrap;
-      renderBuilderUI();
-      return true;
-    }
-    if (btn.dataset.ribbon) {
-      builderState.ribbon = btn.dataset.ribbon;
-      renderBuilderUI();
-      return true;
-    }
-    if (btn.dataset.fullness) {
-      builderState.fullness = Number(btn.dataset.fullness);
-      renderBuilderUI();
-      return true;
-    }
-    if (btn.dataset.cat) {
-      builderState.category = btn.dataset.cat;
-      renderBuilderUI();
-      return true;
-    }
-    if (btn.dataset.inc) {
-      if (getTotalStems() >= 30) return true;
-      const id = btn.dataset.inc;
-      builderState.recipe[id] = (builderState.recipe[id] || 0) + 1;
-      builderState.preset = null;
-      builderState.lastAdded = id;
-      renderBuilderUI();
-      return true;
-    }
-    if (btn.dataset.dec) {
-      const id = btn.dataset.dec;
+  function handleBuilderAction(el) {
+    if (el.dataset.removeStem) {
+      snapshot();
+      const id = el.dataset.removeStem;
       const next = Math.max(0, (builderState.recipe[id] || 0) - 1);
       if (next === 0) delete builderState.recipe[id];
       else builderState.recipe[id] = next;
@@ -349,27 +362,107 @@
       renderBuilderUI();
       return true;
     }
-    if (btn.dataset.bldAction === 'shuffle') {
+    if (el.dataset.sheetToggle) {
+      const target = el.dataset.sheetToggle;
+      builderState.sheet = builderState.sheet === target ? null : target;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.hasAttribute('data-sheet-close')) {
+      builderState.sheet = null;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.preset) {
+      snapshot();
+      const p = PRESETS[el.dataset.preset];
+      builderState.preset = el.dataset.preset;
+      builderState.wrap = p.wrap;
+      builderState.ribbon = p.ribbon;
+      builderState.seed = p.seed;
+      builderState.recipe = { ...p.stems };
+      builderState.sheet = null;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.wrap) {
+      snapshot();
+      builderState.wrap = el.dataset.wrap;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.ribbon) {
+      snapshot();
+      builderState.ribbon = el.dataset.ribbon;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.fullness) {
+      builderState.fullness = Number(el.dataset.fullness);
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.cat) {
+      builderState.category = el.dataset.cat;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.inc) {
+      if (getTotalStems() >= 30) return true;
+      snapshot();
+      const id = el.dataset.inc;
+      builderState.recipe[id] = (builderState.recipe[id] || 0) + 1;
+      builderState.preset = null;
+      builderState.lastAdded = id;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.dec) {
+      snapshot();
+      const id = el.dataset.dec;
+      const next = Math.max(0, (builderState.recipe[id] || 0) - 1);
+      if (next === 0) delete builderState.recipe[id];
+      else builderState.recipe[id] = next;
+      builderState.preset = null;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.bldAction === 'undo') {
+      const prev = builderState.history.pop();
+      if (prev) {
+        builderState.recipe = prev.recipe;
+        builderState.wrap = prev.wrap;
+        builderState.ribbon = prev.ribbon;
+        builderState.preset = prev.preset;
+        builderState.seed = prev.seed;
+        renderBuilderUI();
+      }
+      return true;
+    }
+    if (el.dataset.bldAction === 'shuffle') {
+      snapshot();
       builderState.seed = Math.floor(Math.random() * 90000) + 100;
       const picks = {};
       const pool = [...STEMS].sort(() => Math.random() - 0.5).slice(0, 6);
-      pool.forEach(s => { picks[s.id] = 1 + Math.floor(Math.random() * 3); });
+      pool.forEach(s => { picks[s.id] = 2 + Math.floor(Math.random() * 3); });
       builderState.recipe = picks;
       builderState.preset = null;
       renderBuilderUI();
       return true;
     }
-    if (btn.dataset.bldAction === 'clear') {
+    if (el.dataset.bldAction === 'clear') {
+      snapshot();
       builderState.recipe = {};
       builderState.preset = null;
       renderBuilderUI();
       return true;
     }
-    if (btn.dataset.bldAction === 'expand') {
+    if (el.dataset.bldAction === 'expand') {
+      builderState.sheet = null;
       openExpandedStudioModal();
       return true;
     }
-    if (btn.dataset.bldAction === 'request') {
+    if (el.dataset.bldAction === 'request') {
       openRecipeModal();
       return true;
     }
@@ -380,15 +473,8 @@
     const mount = document.getElementById('live-builder');
     if (!mount) return;
     mount.addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (btn) handleBuilderAction(btn);
-    });
-    mount.addEventListener('input', e => {
-      if (e.target.classList.contains('bld-search')) {
-        builderState.search = e.target.value;
-        const listEl = mount.querySelector('.bld-list');
-        if (listEl) listEl.innerHTML = renderStemCardsHTML(getFilteredStems());
-      }
+      const target = e.target.closest('button, [data-remove-stem]');
+      if (target) handleBuilderAction(target);
     });
   }
 
@@ -407,13 +493,14 @@
       <div class="studio-modal-grid">
         <div class="studio-left">
           <div class="studio-canvas-big">
-            <span class="bld-badge-count">${totalStems} / 30 stems</span>
+            <span class="studio-badge-top">${totalStems} / 30 stems · Tap a flower to remove</span>
             ${renderBouquetHTML(builderState.recipe, {
               wrap: builderState.wrap,
               ribbonColor: builderState.ribbon,
               fullness: builderState.fullness,
               seed: builderState.seed,
-              animateId: builderState.lastAdded
+              animateId: builderState.lastAdded,
+              interactive: true
             })}
           </div>
           <div class="studio-controls-box">
@@ -422,8 +509,8 @@
               ${Object.entries(PRESETS).map(([k, p]) =>
                 `<button type="button" class="bld-preset-btn${builderState.preset === k ? ' on' : ''}" data-preset="${k}">${p.name}</button>`
               ).join('')}
-              <button type="button" class="bld-icon-btn" data-bld-action="shuffle">Shuffle</button>
-              <button type="button" class="bld-icon-btn" data-bld-action="clear">Clear</button>
+              <button type="button" class="bld-preset-btn" data-bld-action="shuffle">Shuffle</button>
+              <button type="button" class="bld-preset-btn" data-bld-action="clear">Clear</button>
             </div>
             <div class="studio-ctrl-row">
               <span>Wrap or Vase</span>
@@ -444,16 +531,16 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-            <div class="bld-price">
-              <small>Custom bouquet total</small>
-              <strong>${fmtMoney(totalINR)}</strong>
+            <div>
+              <small style="display:block;font-size:12px;color:var(--ink-3)">Guide total</small>
+              <strong style="font-size:24px">${fmtMoney(totalINR)}</strong>
             </div>
-            <button type="button" class="btn btn-start btn-small" data-bld-action="request" ${totalStems === 0 ? 'disabled' : ''}>Send recipe to florist</button>
+            <button type="button" class="btn btn-start btn-small" data-bld-action="request" ${totalStems === 0 ? 'disabled' : ''}>Request this bouquet</button>
           </div>
         </div>
 
         <div class="studio-right">
-          <input type="search" class="bld-search" placeholder="Search 45+ flower types & colors (e.g. peony, sunflower, white, lilac…)" value="${builderState.search.replace(/"/g, '&quot;')}" aria-label="Search flower stems in studio" />
+          <input type="search" class="bld-search" placeholder="Search 45+ flower types & colors (peony, sunflower, lily, lilac…)" value="${builderState.search.replace(/"/g, '&quot;')}" aria-label="Search flower stems in studio" />
           <div class="bld-cats">
             ${CATEGORIES.map(([id, label]) =>
               `<button type="button" class="bld-cat${builderState.category === id ? ' on' : ''}" data-cat="${id}">${label}</button>`
@@ -475,14 +562,14 @@
   function openExpandedStudioModal() {
     openModal(`
       <h2>Custom Bouquet Studio</h2>
-      <p class="modal-sub">Mix and match all 45 flower varieties, petal colors, wraps, vases, ribbon shades, and fullness.</p>
+      <p class="modal-sub">Mix and match all 45 flower varieties, petal shades, paper wraps, vases, ribbon colors, and fullness.</p>
       <div id="studio-customizer-root"></div>
     `, true);
     renderExpandedStudio();
     const root = document.getElementById('studio-customizer-root');
     root?.addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (btn) handleBuilderAction(btn);
+      const target = e.target.closest('button, [data-remove-stem]');
+      if (target) handleBuilderAction(target);
     });
     root?.addEventListener('input', e => {
       if (e.target.classList.contains('bld-search')) {
@@ -517,12 +604,12 @@
   const rcpStatus = document.getElementById('rcp-demo-status');
   document.getElementById('rcp-demo-accept')?.addEventListener('click', () => {
     if (!rcpStatus) return;
-    rcpStatus.textContent = 'Accepted · Ready to make';
+    rcpStatus.textContent = 'Accepted';
     rcpStatus.className = 'is-accepted';
   });
   document.getElementById('rcp-demo-decline')?.addEventListener('click', () => {
     if (!rcpStatus) return;
-    rcpStatus.textContent = 'Declined · Customer not charged';
+    rcpStatus.textContent = 'Declined';
     rcpStatus.className = 'is-declined';
   });
 
@@ -802,7 +889,11 @@
     const fin = document.querySelector('.final');
     if (bar && cta && 'IntersectionObserver' in window) {
       let past = false, end = false;
-      const sync = () => { bar.hidden = !(past && !end); };
+      const sync = () => {
+        const on = past && !end;
+        bar.hidden = !on;
+        root.classList.toggle('hb-sticky-on', on);
+      };
       new IntersectionObserver(es => {
         past = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
         sync();
