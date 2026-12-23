@@ -238,7 +238,9 @@
     toast: null, // { text, canUndo }
     recipe: { ...PRESETS.blush.stems },
     history: [],
-    lastAdded: null
+    lastAdded: null,
+    animateAll: true,
+    animateWrap: false
   };
   let toastTimer = null;
 
@@ -465,6 +467,8 @@
             fullness: builderState.fullness,
             seed: builderState.seed,
             animateId: builderState.lastAdded,
+            animateAll: builderState.animateAll,
+            animateWrap: builderState.animateWrap,
             interactive: true
           })}
           ${builderState.toast ? `
@@ -493,6 +497,8 @@
       </div>`;
 
     builderState.lastAdded = null;
+    builderState.animateAll = false;
+    builderState.animateWrap = false;
     const newStrip = mount.querySelector('.bld-strip');
     if (newStrip && prevScroll) newStrip.scrollLeft = prevScroll;
 
@@ -503,15 +509,19 @@
 
   function handleBuilderAction(el) {
     if (el.dataset.removeStem) {
-      snapshot();
       const id = el.dataset.removeStem;
-      const next = Math.max(0, (builderState.recipe[id] || 0) - 1);
-      if (next === 0) delete builderState.recipe[id];
-      else builderState.recipe[id] = next;
-      builderState.preset = null;
-      builderState.bunchSent = false;
-      showToast(`One ${STEM_MAP[id]?.name || 'stem'} taken out.`, true);
-      renderBuilderUI();
+      if (el.classList.contains('bq-exit')) return true;
+      el.classList.add('bq-exit');
+      setTimeout(() => {
+        snapshot();
+        const next = Math.max(0, (builderState.recipe[id] || 0) - 1);
+        if (next === 0) delete builderState.recipe[id];
+        else builderState.recipe[id] = next;
+        builderState.preset = null;
+        builderState.bunchSent = false;
+        showToast(`One ${STEM_MAP[id]?.name || 'stem'} taken out.`, true);
+        renderBuilderUI();
+      }, 170);
       return true;
     }
     if (el.dataset.sheetToggle) {
@@ -540,12 +550,15 @@
       builderState.seed = p.seed;
       builderState.recipe = { ...p.stems };
       builderState.sheet = null;
+      builderState.animateAll = true;
+      builderState.animateWrap = true;
       renderBuilderUI();
       return true;
     }
     if (el.dataset.wrap) {
       snapshot();
       builderState.wrap = el.dataset.wrap;
+      builderState.animateWrap = true;
       renderBuilderUI();
       return true;
     }
@@ -582,6 +595,8 @@
         builderState.seed = picked.seed;
         builderState.recipe = { ...picked.stems };
         builderState.sheet = null;
+        builderState.animateAll = true;
+        builderState.animateWrap = true;
         renderBuilderUI();
       }
       return true;
@@ -634,6 +649,7 @@
       pool.forEach(s => { picks[s.id] = 2 + Math.floor(Math.random() * 3); });
       builderState.recipe = picks;
       builderState.preset = null;
+      builderState.animateAll = true;
       renderBuilderUI();
       return true;
     }

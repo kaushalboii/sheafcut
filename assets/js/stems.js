@@ -142,11 +142,14 @@
     shuffleArr(tiers.front);
 
     const n = list.length;
-    const maxSpread = Math.min(27, 13 + n * 0.68) * (0.94 + fullness * 0.06);
+    // True-to-size fullness scaling: compact at 1-8 stems, lush grand dome at 22-30 stems
+    const sizeScale = Math.min(1.06, Math.max(0.82, 0.78 + n * 0.011));
+    const maxSpread = Math.min(28, 9 + n * 0.85) * (0.94 + fullness * 0.06);
+    const animateAll = options.animateAll === true;
     const stemEls = [];
     let zOrder = 10;
 
-    ['back', 'mid', 'front'].forEach(layerName => {
+    ['back', 'mid', 'front'].forEach((layerName, tierIdx) => {
       const group = tiers[layerName];
       const count = group.length;
       if (!count) return;
@@ -154,18 +157,21 @@
       group.forEach((s, lIdx) => {
         const t = count === 1 ? 0 : (lIdx / (count - 1)) * 2 - 1;
         const domeArc = Math.cos(t * 1.1);
+        const widthFactor = Math.min(1.0, 0.45 + n * 0.032);
         const angle = (t * maxSpread * spreadFactor) + (rand() - 0.5) * 6;
-        const xShift = (t * (layerName === 'back' ? 42 : layerName === 'mid' ? 38 : 34)) + (rand() - 0.5) * 10;
+        const xShift = (t * (layerName === 'back' ? 42 : layerName === 'mid' ? 38 : 34) * widthFactor) + (rand() - 0.5) * 10;
         const yLift = layerName === 'back'
           ? 2 - domeArc * 16 - rand() * 8
           : layerName === 'mid'
             ? 24 - domeArc * 16 + (rand() - 0.5) * 8
             : 46 - domeArc * 16 + (rand() - 0.5) * 10;
-        const scale = (0.76 + s.height * 0.13) * (0.94 + rand() * 0.1) * fullness;
-        const isLast = options.animateId === s.id && lIdx === count - 1;
+        const scale = (0.74 + s.height * 0.13) * sizeScale * (0.94 + rand() * 0.1) * fullness;
+        const isNew = options.animateId === s.id && lIdx === count - 1;
+        const popCls = animateAll ? ' bq-build-in' : (isNew ? ' bq-pop' : '');
+        const delayMs = animateAll ? (zOrder - 10) * 32 + tierIdx * 40 : 0;
         const clickAttr = interactive ? ` data-remove-stem="${s.id}" title="Tap to remove ${s.name}"` : '';
         zOrder += 1;
-        stemEls.push(`<div class="bq-stem bq-layer-${layerName}${isLast ? ' bq-pop' : ''}${interactive ? ' bq-clickable' : ''}"${clickAttr} style="--a:${angle.toFixed(1)}deg;--x:${xShift.toFixed(1)}px;--y:${yLift.toFixed(1)}px;--sc:${scale.toFixed(3)};--z:${zOrder}">
+        stemEls.push(`<div class="bq-stem bq-layer-${layerName}${popCls}${interactive ? ' bq-clickable' : ''}"${clickAttr} style="--a:${angle.toFixed(1)}deg;--x:${xShift.toFixed(1)}px;--y:${yLift.toFixed(1)}px;--sc:${scale.toFixed(3)};--z:${zOrder};--d:${delayMs}ms">
           ${renderStemImg(s.id, { eager: true, sizes: '220px' })}
         </div>`);
       });
@@ -173,12 +179,13 @@
 
     const chosen = getContainerHTML(wrap);
     const isVase = wrap === 'vase_glass' || wrap === 'vase_ceramic';
+    const wrapAnim = options.animateWrap ? ' bq-wrap-in' : '';
     return `
-      <div class="bq-stage${isVase ? ' is-vase' : ''}" data-wrap="${wrap}">
+      <div class="bq-stage${isVase ? ' is-vase' : ''}" data-wrap="${wrap}" style="--ws:${(0.9 + Math.min(0.12, n * 0.004)).toFixed(3)}">
         <div class="bq-shadow" aria-hidden="true"></div>
-        <div class="bq-wrap-back-layer">${chosen.back}</div>
+        <div class="bq-wrap-back-layer${wrapAnim}">${chosen.back}</div>
         <div class="bq-stems">${stemEls.join('')}</div>
-        <div class="bq-wrap-front-layer">${chosen.front}</div>
+        <div class="bq-wrap-front-layer${wrapAnim}">${chosen.front}</div>
       </div>`;
   }
 
