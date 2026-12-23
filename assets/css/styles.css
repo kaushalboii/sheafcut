@@ -339,8 +339,8 @@ p, li { text-wrap: pretty; }
 }
 .hb-side-l { left: -26px; }
 .hb-side-r { right: -26px; }
-.hb-side-stem svg, .posy-stem svg, .step-stem svg { width: 100%; height: auto; display: block; }
-.ff-stem svg { height: 100%; width: auto; display: block; }
+.hb-side-stem img, .posy-stem img, .step-stem img { width: 100%; height: auto; display: block; }
+.ff-stem img { height: 100%; width: auto; max-width: none; display: block; }
 .hb-side-stem {
   position: absolute;
   bottom: -40px;
@@ -1114,9 +1114,10 @@ p, li { text-wrap: pretty; }
 }
 .final-stems > div:nth-child(odd) { height: 84%; }
 .final-stems > div:nth-child(3) { height: 98%; }
-.final-stems > div svg {
+.final-stems > div img {
   height: 100%;
   width: auto;
+  max-width: none;
   display: block;
   filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .28));
 }
