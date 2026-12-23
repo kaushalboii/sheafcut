@@ -1,0 +1,34 @@
+/* The demo shop's builder inside the marketing page's browser frame (worker/designs, ?embed=1):
+   just the builder, nothing around it. */
+body.embed .bdb, body.embed .site-header, body.embed .bldp-head, body.embed .site-footer,
+body.embed > :has(~ main):not(script, style), body.embed main ~ *:not(dialog, script, .hint-sheet-wrap),
+body.embed [data-island="concierge"], body.embed .consent, body.embed .preview-ribbon { display: none !important; }
+body.embed main { padding-top: 0 !important; }
+/* The demo has no AI behind it. */
+body.embed .bld-ask-open { display: none !important; }
+/* The builder is one screen high, so it fills the frame whatever its size (shop-client/build/build.css). */
+body.embed .bld { max-height: none; }
+body.embed .bld.is-desk { height: 100vh; min-height: 420px; padding-block: 24px 16px; }
+body.embed .bld.is-phone { min-height: 0; }
+/* No shop name, menu or card button over the demo: just the stems and the price, then the bouquet. */
+body.embed .is-phone .bld-top { display: block; padding-top: 12px; }
+body.embed .is-phone .bld-top > .bld-icon, body.embed .is-phone .bld-top :is(strong, .bld-logo) { display: none; }
+/* No small print in the page's phone: the delivery line, "your florist confirms…" and the preview note
+   are for a real shop's customers, who still get them (shop-client/build/app.tsx). */
+body.embed :is(.bld-delivery, .bld-preview-note, .bld-asks) { display: none; }
+/* The landing page's frame on a phone is only 270-335px wide. */
+@media (max-width: 345px) {
+  body.embed .bld-bar { gap: 6px; padding-inline: 8px; }
+  body.embed .bld-bar .bld-add { padding-inline: 8px; font-size: 14.5px; }
+}
+/* The demo ends at "Added to basket": its basket and checkout pages have no place in the page's phone
+   (home.tsx also keeps every link in the frame from leaving the builder). */
+body.embed .ck-drawer a, body.embed .ck-drawer .ck-line-ph { display: none; }
+/* Just the bouquet, large, on white (?embed=stage). */
+body.embed-stage { background: #fff; overflow: hidden; }
+body.embed-stage .bld-root { padding: 0 !important; max-width: none; }
+body.embed-stage .bld { display: block; height: 100vh; min-height: 0; padding: 0; }
+body.embed-stage :is(.bld-side, .bld-top, .bld-tray, .bld-tools, .bld-tapout, .bld-stage-empty, .bld-skeleton) { display: none !important; }
+/* A bigger bouquet: the drawing area is larger than the frame, centred, so the bunch fills it. */
+body.embed-stage .bld-stage { position: fixed; left: 50%; top: 50%; width: 112vw; height: 112vh; translate: -50% -50%; }
+body.embed-stage .bld-canvas { inset: 0; height: 100%; }
