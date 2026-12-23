@@ -1,0 +1,4 @@
+# Ignore local browser capture files and OS clutter
+*.har
+.DS_Store
+Thumbs.db
