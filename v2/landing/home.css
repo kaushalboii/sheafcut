@@ -1,0 +1,247 @@
+/* The marketing page's builder-first sections (worker/landing/home.tsx). Loaded after landing.css,
+   on the home page only; every class starts hb- so nothing here reaches the other pages.
+   Phone first: most visitors arrive from Instagram on a phone. */
+
+/* This page is white, with plain neutral greys where a panel needs an edge (no beige), and its titles
+   are set in the wordmark's cut of Archivo: narrow and heavy, as in the portal (portal.css --display). */
+:root { --paper-2: #f6f6f7; --paper-3: #ededef; --rule: #e4e4e7; --ink-2: #46434a; --ink-3: #6f6c74; }
+.price { background: #fff; }
+.price-card { border: 1px solid var(--rule); }
+.display { font-weight: 800; font-stretch: 62%; letter-spacing: -.01em; line-height: .94; }
+.display em { font-style: normal; }
+.price-text .h2, .faq-head .h2 { font-size: clamp(46px, 7vw, 88px); }
+.final-title { font-size: clamp(54px, 7.4vw, 100px); line-height: .92; max-width: none; }
+.final-title em { display: block; }
+.final { padding-bottom: clamp(270px, 33vw, 440px); }
+.hb-how .hb-h2 span { display: inline-block; }
+
+/* --- hero: the words, then the real builder in a phone ------------------------------------------ */
+.hb-hero { position: relative; overflow: hidden; background: #fff; padding: 22px 0 44px; }
+.hb-hero-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* On a phone the bouquet comes straight after the headline and the button: the words that explain it
+   follow the demo. (.hb-hero-text dissolves so its pieces can be ordered around the demo.) */
+.hb-hero-text { display: contents; }
+.hb-title { order: 2; } .hb-cta { order: 3; } .hb-demo { order: 4; margin-top: 26px; } .hb-lead { order: 5; } .hb-also { order: 6; }
+.hb-title { margin-top: 12px; font-size: clamp(50px, 16.4vw, 92px); line-height: .9; color: var(--ink); text-wrap: balance; }
+.hb-title em { display: block; color: var(--berry); }
+.hb-lead { margin-top: 22px; font-size: clamp(16.5px, 4.3vw, 21px); line-height: 1.45; color: var(--ink-2); max-width: 32em; text-wrap: pretty; }
+.hb-cta { margin-top: 20px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hb-cta .btn { width: 100%; max-width: 420px; min-height: 58px; }
+.hb-note { font-size: 14px; line-height: 1.4; color: var(--ink-3); text-wrap: balance; }
+.hb-also { margin-top: 14px; font-size: 15px; color: var(--ink-3); }
+.hb-also a { color: inherit; text-decoration: none; }
+.hb-also b { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hb-also a:hover b { color: var(--berry); }
+
+.hb-demo { position: relative; display: flex; flex-direction: column; align-items: center; }
+/* Solid here: "Try it" and the headline scroll under the bar, and must never show through it, faded. */
+.top { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Short enough that "Try it" and the whole phone fit together under the sticky bar (64px): the caption is
+   never half behind it once the phone is in view. */
+.hb-phone { position: relative; z-index: 1; width: min(330px, 86vw, max(270px, calc((100svh - 164px) * 390 / 700 + 12px))); }
+.hb-phone .phone-screen { aspect-ratio: 390 / 700; position: relative; }
+.hb-phone::before { display: none; }
+.hb-phone iframe { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+/* The finished bouquet over the demo's while the live one loads (the canvas of a 390 x 700 phone; the
+   page's script then lays it exactly over the real one). */
+.hb-phone .phone-screen img.hb-still { position: absolute; z-index: 1; top: 4.86%; left: 0; width: 100%; height: 67.7%; max-width: none; border-radius: 0; object-fit: contain; pointer-events: none; transition: opacity .35s; }
+.hb-phone .phone-screen img.hb-still.is-off { opacity: 0; }
+.hb-phone.has-focus { outline: 3px solid var(--ink); outline-offset: 4px; }
+/* "Try it", handwritten (.bp-scrawl), and the hand-drawn arrow: it swoops down to the phone on a phone, across to it on a computer. */
+.hb-try { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: center; gap: 6px; height: 62px; color: var(--berry); white-space: nowrap; }
+.bp-scrawl { font-family: "Caveat", "Bradley Hand", "Segoe Print", cursive; font-size: 22px; color: var(--ink-2); transform: rotate(-2deg); }
+/* Caveat has Latin letters only: elsewhere the device's own handwriting, where it has one. */
+.bp-scrawl:lang(ja) { font-family: "Klee", "Klee One", "YuKyokasho", "Hiragino Maru Gothic ProN", sans-serif; }
+.bp-scrawl:lang(ko) { font-family: "Nanum Pen Script", "Nanum Pen", "Apple SD Gothic Neo", sans-serif; }
+.bp-scrawl:lang(zh) { font-family: "Kaiti SC", "KaiTi", "STKaiti", sans-serif; }
+.hb-try .bp-scrawl { font-size: 34px; line-height: 1; color: var(--ink); }
+.hb-try .loop-arrow { width: 74px; height: auto; margin-top: 12px; transform: rotate(48deg); }
+[dir="rtl"] .hb-try .loop-arrow { transform: scaleX(-1) rotate(48deg); }
+
+@media (min-width: 1000px) {
+  .hb-hero { padding: clamp(36px, 4vw, 56px) 0 clamp(40px, 4.4vw, 64px); }
+  .hb-hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(40px, 5vw, 88px); align-items: center; text-align: start; }
+  .hb-hero-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .hb-demo { margin-top: 0; }
+  .hb-title { font-size: clamp(92px, 9vw, 136px); line-height: .88; }
+  .hb-lead { margin-top: 22px; font-size: clamp(19px, 1.55vw, 22px); max-width: 29em; }
+  .hb-cta { align-items: flex-start; margin-top: 30px; }
+  .hb-title, .hb-lead, .hb-cta, .hb-also { order: 0; }
+  .hb-lead { order: 1; } .hb-cta { order: 2; } .hb-also { order: 3; }
+  .hb-cta .btn { width: auto; }
+  .hb-also { margin-top: 18px; }
+  /* Tall enough to show the bouquet, the first flowers and the basket bar, short enough to sit on one screen. */
+  .hb-phone { width: clamp(300px, calc((100vh - 240px) * 390 / 700), 390px); }
+  .hb-demo { justify-self: center; }
+}
+/* Wide enough for the words, "Try it" and the phone side by side. */
+@media (min-width: 1240px) {
+  .hb-hero-in { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 2.4vw, 56px); }
+  .hb-demo { flex-direction: row; gap: 16px; }
+  .hb-phone { width: clamp(320px, calc((100vh - 170px) * 390 / 700), 390px); }
+  .hb-try { flex-direction: column; align-items: flex-start; gap: 2px; height: auto; margin-top: -90px; }
+  .hb-try .bp-scrawl { font-size: 36px; }
+  .hb-try .loop-arrow { width: 104px; margin: 0; margin-inline-start: 18px; transform: none; }
+  [dir="rtl"] .hb-try .loop-arrow { transform: scaleX(-1); }
+}
+
+/* Flowers leaning in from the page's edges, heads towards the middle, never over the words. On a phone
+   one either side of the label and one either side of the demo; on a computer the words step in from
+   the edge to give the left spray its room, and the right one stands behind the phone. */
+.hb-hero-in { z-index: 1; }
+.hb-side { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.hb-side img { position: absolute; height: auto; }
+.hb-side-l img { left: 0; }
+.hb-side-r img { right: 0; }
+.hb-side .hb-side-1 { display: none; }
+.hb-side-l .hb-side-2 { top: 0; width: min(21vw, 144px); transform: translate(-54%, -9%) rotate(59deg); }
+.hb-side-r .hb-side-2 { top: 0; width: min(19vw, 132px); transform: translate(46%, -5%) rotate(-57deg); }
+.hb-side-l .hb-side-3 { bottom: 38%; width: min(27vw, 170px); transform: translate(-44%, 0) rotate(34deg); }
+.hb-side-r .hb-side-3 { bottom: 24%; width: min(27vw, 170px); transform: translate(44%, 0) rotate(-34deg); }
+@media (max-width: 999.98px) {
+  .hb-title { margin-top: min(6vw, 40px); }
+}
+@media (min-width: 1000px) {
+  .hb-hero-in { padding-inline-start: max(var(--gutter), min(150px, 11.5vw)); }
+  .hb-side .hb-side-1 { display: block; }
+  .hb-side-l { inset-inline-start: 0; }
+  .hb-side-l .hb-side-1 { top: auto; bottom: 0; width: clamp(150px, 14vw, 230px); transform: translate(-40%, 24%) rotate(12deg); }
+  .hb-side-l .hb-side-2 { width: clamp(150px, 13.5vw, 220px); transform: translate(-50%, -4%) rotate(52deg); }
+  .hb-side-l .hb-side-3 { display: none; }
+  .hb-side-r .hb-side-1 { top: 0; width: clamp(150px, 14vw, 230px); transform: translate(30%, 6%) rotate(-10deg); }
+  .hb-side-r .hb-side-2 { top: 34%; width: clamp(150px, 14vw, 230px); transform: translate(34%, 0) rotate(-38deg); }
+  .hb-side-r .hb-side-3 { bottom: 0; width: clamp(140px, 13vw, 210px); transform: translate(46%, 26%) rotate(-24deg); }
+}
+/* From right to left the words sit on the other side, so the sprays swap over too. */
+[dir="rtl"] .hb-side { transform: scaleX(-1); }
+
+/* Other languages: more letters with tails and dots than "Let customers", so the lines sit a little
+   further apart, and longer words get a smaller size; Chinese, Japanese and Korean have wide letters. */
+:root:not(:lang(en)) :is(.hb-title, .hb-h2, .final-title) { line-height: 1; }
+:root:is(:lang(ja), :lang(zh), :lang(ko), :lang(ar)) :is(.hb-title, .hb-h2, .final-title) { line-height: 1.16; }
+/* Arabic letters join up: no space between them. */
+:root:lang(ar) .hb-also-h { letter-spacing: 0; }
+:root:is(:lang(ja), :lang(zh), :lang(ko), :lang(ar)) .hb-title { font-size: clamp(36px, 11vw, 64px); }
+:root:is(:lang(ja), :lang(zh), :lang(ko), :lang(ar)) :is(.hb-h2, .final-title) { font-size: clamp(34px, 5.4vw, 68px); }
+@media (min-width: 1000px) {
+  :root:not(:lang(en)) .hb-title { font-size: clamp(76px, 7.2vw, 112px); }
+  :root:is(:lang(ja), :lang(zh), :lang(ko), :lang(ar)) .hb-title { font-size: clamp(50px, 4.9vw, 76px); }
+}
+
+/* --- for their customers: three steps ------------------------------------------------------------- */
+.hb-h2 { font-size: clamp(48px, 7.4vw, 96px); text-wrap: balance; }
+.hb-how .sec-head { max-width: 860px; }
+.hb-steps { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: 18px; counter-reset: none; list-style: none; padding: 0; }
+.hb-steps > li { position: relative; padding: 0 0 8px; }
+.hb-step-art { position: relative; height: 210px; border-radius: 22px; background: var(--paper-2); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+.hb-steps .hb-n { margin-top: 18px; }
+.hb-steps h3 { margin-top: 10px; font-size: 22px; line-height: 1.2; font-weight: 700; }
+.hb-steps p { margin-top: 6px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 26em; }
+.hb-n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--berry); color: #fff; font-size: 15px; font-weight: 700; flex: none; }
+
+.hb-art-stems { gap: 0; padding-top: 18px; }
+.hb-art-stems img { width: 92px; height: auto; margin: 0 -14px -24px; transform-origin: 50% 100%; }
+.hb-art-stems img:nth-child(1) { rotate: -14deg; }
+.hb-art-stems img:nth-child(2) { rotate: -4deg; margin-bottom: -6px; }
+.hb-art-stems img:nth-child(3) { rotate: 6deg; }
+.hb-art-stems img:nth-child(4) { rotate: 16deg; margin-bottom: -40px; }
+.hb-art-bunch { align-items: center; }
+.hb-art-bunch img { height: 186px; width: auto; filter: drop-shadow(0 14px 18px rgba(22, 20, 18, .16)); }
+.hb-art-recipe { height: 240px; align-items: center; }
+.hb-recipe { width: min(250px, 80%); background: #fff; border-radius: 14px; padding: 11px 15px 9px; box-shadow: 0 18px 40px -22px rgba(22, 20, 18, .45), 0 0 0 1px var(--rule); rotate: -2deg; font-size: 14.5px; }
+.hb-recipe-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--rule); }
+.hb-recipe-head b { font-weight: 700; }
+.hb-recipe-head span { padding: 3px 9px; border-radius: 999px; background: var(--pink-soft, #fdeef2); color: var(--berry); font-size: 12px; font-weight: 700; }
+.hb-recipe ul { list-style: none; padding: 0; margin: 0; }
+.hb-recipe li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--paper-3); }
+.hb-recipe li:last-child { border-bottom: 0; }
+.hb-recipe-ask { display: flex; gap: 8px; margin: 6px 0 2px; }
+.hb-recipe-ask > * { flex: 1; padding: 7px 6px; border-radius: 999px; text-align: center; font-size: 13.5px; font-weight: 700; }
+.hb-recipe-ask b { background: var(--ink, #161412); color: #fff; }
+.hb-recipe-ask span { box-shadow: inset 0 0 0 1.5px var(--rule); }
+.hb-recipe li b { color: var(--berry); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (min-width: 800px) {
+  .hb-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
+  .hb-step-art { height: 240px; }
+}
+
+/* --- for the florist: live in 5 minutes ------------------------------------------------------- */
+.hb-live { padding-top: 0; }
+.hb-live-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.hb-live-in { background: var(--berry); color: #fff; border-radius: clamp(22px, 3vw, 36px); padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 72px); }
+.hb-live .eyebrow { color: var(--pink); }
+.hb-live .hb-h2 { color: #fff; }
+.hb-live .lead { color: rgba(255, 255, 255, .86); margin-top: 16px; }
+.hb-ticks { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 10px; }
+.hb-ticks li { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; line-height: 1.4; }
+.hb-ticks .i { flex: none; width: 22px; height: 22px; color: var(--pink); margin-top: 1px; }
+.hb-live-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.hb-live-steps > li { display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .2); }
+.hb-live-steps .hb-n { background: var(--pink); color: var(--berry-night); }
+.hb-live-steps h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.hb-live-steps p { margin-top: 4px; font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .84); }
+.hb-live-steps .hb-live-go { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 22px; }
+.hb-live-go .btn { white-space: normal; text-align: center; background: #fff; color: var(--berry-night); box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .6); }
+.hb-live-go .btn:hover { background: var(--pink); }
+@media (max-width: 520px) { .hb-live-go .btn { padding: 0 18px; font-size: 18px; } }
+.hb-live-go .hb-note { color: rgba(255, 255, 255, .78); text-align: center; }
+@media (min-width: 1000px) {
+  .hb-live-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .hb-live-go .btn { align-self: flex-start; }
+  .hb-live-go .hb-note { text-align: start; }
+}
+
+/* --- the rest of the shop: secondary, compact ------------------------------------------------------ */
+.hb-shop .sec-head { max-width: 880px; }
+.hb-cards { list-style: none; padding: 0; margin: clamp(28px, 4vw, 48px) 0 0; display: grid; gap: 16px; }
+.hb-card { display: flex; flex-direction: column; }
+.hb-card-art { position: relative; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--paper-2); }
+.hb-card-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* Phone screens and the printed sheet sit in the frame like objects on a table, cut off at the bottom. */
+.hb-card-orders .hb-card-art img, .hb-card-round .hb-card-art img, .hb-card-print .hb-card-art img { width: 52%; height: auto; margin: 7% auto 0; border-radius: 16px; box-shadow: 0 20px 40px -20px rgba(22, 20, 18, .5), 0 0 0 1px rgba(22, 20, 18, .06); }
+.hb-card-print .hb-card-art img { width: 62%; border-radius: 4px; rotate: -2deg; }
+.hb-card-today .hb-card-art img { object-position: 0 0; }
+.hb-card-studio .hb-card-art img { object-position: 50% 40%; }
+.hb-card h3 { margin-top: 14px; font-size: 19px; line-height: 1.25; font-weight: 700; }
+.hb-card p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.hb-card-link { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--berry); text-decoration: none; }
+.hb-card-link .i { width: 18px; height: 18px; }
+[dir="rtl"] .hb-card-link .i { transform: scaleX(-1); }
+.hb-card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* On a phone the six cards scroll sideways, so the rest of the shop takes one screen, not six. */
+@media (max-width: 799px) {
+  .hb-cards { grid-auto-flow: column; grid-auto-columns: min(78vw, 320px); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 10px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .hb-cards::-webkit-scrollbar { display: none; }
+  .hb-card { scroll-snap-align: start; }
+}
+@media (min-width: 800px) {
+  .hb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px) clamp(18px, 2.2vw, 30px); }
+}
+.hb-also-in { margin-top: clamp(32px, 4.4vw, 56px); padding-top: clamp(24px, 3vw, 36px); border-top: 1px solid var(--rule); }
+.hb-also-h { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.hb-chips { list-style: none; padding: 0; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.hb-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border-radius: 999px; background: var(--paper-2); font-size: 15px; font-weight: 600; color: var(--ink); }
+.hb-chips .i { width: 18px; height: 18px; color: var(--berry); }
+.hb-move { margin-top: 16px; font-size: 16px; color: var(--ink-2); }
+
+/* --- the phone bar: "Get your bouquet builder" always in reach ----------------------------------- */
+.hb-sticky { position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; padding: 10px 14px max(10px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--rule); box-shadow: 0 -10px 30px -20px rgba(22, 20, 18, .35); }
+.hb-sticky[hidden] { display: none; }
+.hb-sticky .btn { width: 100%; min-height: 52px; }
+@media (min-width: 800px) { .hb-sticky { display: none !important; } }
+@media (max-width: 799px) {
+  /* The helper's button moves up out of the bar's way. */
+  .hb-sticky-on .bh-launch { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+/* Past the opening screen (where it's hidden) it is only its icon, in the page's margin, so it never covers what's
+   being read (on a computer it lay over the end of step 3). The words stay for screen readers, and
+   come back when it's pointed at or reached with the keyboard. */
+.bh-launch { padding: 0 14px; }
+.bh-launch:not(:hover, :focus-visible) .bh-launch-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bh-launch-badge { display: none; }
+/* Where the margin is barely wider than the icon, closer to the edge: clear of the third column. */
+@media (min-width: 1000px) and (max-width: 1420px) { .bh-launch { inset-inline-end: 6px; } }
+
+.hb-cash { display: flex; align-items: center; gap: 8px; }
+.hb-cash .i { flex: none; width: 20px; height: 20px; color: var(--berry); }
