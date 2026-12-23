@@ -23,7 +23,7 @@
   function populateArt() {
     document.querySelectorAll('[data-stem]').forEach(el => {
       const id = el.getAttribute('data-stem');
-      const eager = !!el.closest('.hb-hero');
+      const eager = !el.closest('.final');
       el.innerHTML = renderStemImg(id, { eager, sizes: '(min-width: 1000px) 230px, 150px' });
     });
 
@@ -31,10 +31,22 @@
     if (step2) {
       step2.innerHTML = renderBouquetHTML({
         peony_pink: 3,
-        rose_blush: 5,
+        rose_blush: 6,
         ranunculus_white: 3,
+        ranunculus_pink: 2,
+        eucalyptus_green: 4
+      }, { wrap: 'wrap_ivory', seed: 108 });
+    }
+
+    const card1Bq = document.querySelector('[data-card1-bq]');
+    if (card1Bq) {
+      card1Bq.innerHTML = renderBouquetHTML({
+        rose_peach: 4,
+        peony_coral: 2,
+        ranunculus_white: 3,
+        cosmos_pink: 2,
         eucalyptus_green: 3
-      }, { wrap: 'wrap_ivory', ribbonColor: '#93a189', seed: 108 });
+      }, { wrap: 'vase_glass', seed: 303 });
     }
 
     const studioRecipe = {
@@ -45,7 +57,7 @@
       eucalyptus_green: 3
     };
     document.querySelectorAll('[data-studio-bq]').forEach(el => {
-      el.innerHTML = renderBouquetHTML(studioRecipe, { wrap: 'wrap_ivory', ribbonColor: '#93a189', seed: 77 });
+      el.innerHTML = renderBouquetHTML(studioRecipe, { wrap: 'vase_ceramic', seed: 77 });
     });
 
     const meadow = document.getElementById('ff-meadow');
@@ -104,7 +116,7 @@
       wrap: 'wrap_ivory',
       ribbon: '#97a68d',
       seed: 4242,
-      stems: { rose_blush: 9, ranunculus_pink: 4, peony_pink: 3, ranunculus_white: 2, eucalyptus_green: 4 }
+      stems: { rose_blush: 9, ranunculus_pink: 1, peony_pink: 4, ranunculus_white: 4, eucalyptus_green: 4 }
     },
     sunset: {
       name: 'Sunset',
@@ -137,12 +149,12 @@
   };
 
   const WRAPS = [
-    { id: 'wrap_ivory', label: 'Ivory wrap', swatch: '#f5efe5', fee: 120 },
-    { id: 'wrap_kraft', label: 'Kraft paper', swatch: '#d6b28b', fee: 80 },
-    { id: 'wrap_berry', label: 'Berry silk', swatch: '#8f1d45', fee: 180 },
-    { id: 'wrap_sage', label: 'Sage linen', swatch: '#c5d6c4', fee: 140 },
-    { id: 'vase_glass', label: 'Glass vase', swatch: '#b9d8da', fee: 450 },
-    { id: 'vase_ceramic', label: 'Ceramic vase', swatch: '#e5ddd0', fee: 550 }
+    { id: 'wrap_ivory', label: 'Ivory wrap', swatch: '#f5efe5', fee: 55 },
+    { id: 'wrap_kraft', label: 'Kraft paper', swatch: '#d6b28b', fee: 45 },
+    { id: 'wrap_berry', label: 'Berry silk', swatch: '#8f1d45', fee: 95 },
+    { id: 'wrap_sage', label: 'Sage linen', swatch: '#c5d6c4', fee: 75 },
+    { id: 'vase_glass', label: 'Glass vase', swatch: '#b9d8da', fee: 280 },
+    { id: 'vase_ceramic', label: 'Ceramic vase', swatch: '#e5ddd0', fee: 340 }
   ];
 
   const RIBBONS = [
@@ -861,6 +873,13 @@
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     const rvs = document.querySelectorAll('.rv');
+    const sweepReveal = () => {
+      rvs.forEach(el => {
+        if (el.classList.contains('in')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight + 80) el.classList.add('in');
+      });
+    };
     if (!('IntersectionObserver' in window) || reduce) {
       rvs.forEach(el => el.classList.add('in'));
     } else {
@@ -871,8 +890,10 @@
             io.unobserve(en.target);
           }
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      }, { rootMargin: '140px 0px 140px 0px', threshold: 0.01 });
       rvs.forEach(el => io.observe(el));
+      sweepReveal();
+      addEventListener('scroll', sweepReveal, { passive: true });
     }
 
     const hero = document.querySelector('.hb-hero');

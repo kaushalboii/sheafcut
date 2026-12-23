@@ -23,32 +23,41 @@
 }
 .bq-wrap-back-layer {
   position: absolute;
-  bottom: 6px;
+  bottom: 4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 78%;
-  max-width: 274px;
+  width: 280px;
+  max-width: 92%;
   z-index: 2;
   pointer-events: none;
 }
-.bq-wrap-back-layer svg { width: 100%; height: auto; }
+.bq-wrap-back-layer img { width: 100%; height: auto; display: block; }
 .bq-stems {
   position: absolute;
   inset: 0;
   z-index: 10;
   pointer-events: none;
+  /* Taper cleanly inside the V-cone of wrapped bouquets so stems never peek outside the cinched waist */
+  clip-path: polygon(0 0, 100% 0, 100% 56%, 62% 72%, 38% 72%, 0 56%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 74%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 74%);
+}
+.bq-stage.is-vase .bq-stems {
+  clip-path: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 94%);
 }
 .bq-stem {
   position: absolute;
   left: 50%;
-  bottom: 48px;
-  width: 186px;
-  height: 318px;
-  margin-left: -93px;
+  bottom: 44px;
+  width: 170px;
+  height: 294px;
+  margin-left: -85px;
   transform-origin: 50% 95%;
   transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--a, 0deg)) scale(var(--sc, 1));
   z-index: var(--z, 10);
-  filter: drop-shadow(0 6px 10px rgba(22, 20, 18, .14));
+  filter: drop-shadow(0 6px 10px rgba(22, 20, 18, .12));
   transition: transform .36s cubic-bezier(.2, .85, .25, 1.15), filter .2s;
   display: flex;
   align-items: flex-end;
@@ -76,15 +85,15 @@
   bottom: 4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 78%;
-  max-width: 274px;
+  width: 280px;
+  max-width: 92%;
   z-index: 90;
   pointer-events: none;
 }
-.bq-wrap-front-layer svg { width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(22, 20, 18, .12)); }
-.bq-stage.is-vase .bq-stem { bottom: 52px; height: 296px; }
+.bq-wrap-front-layer img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 18px rgba(22, 20, 18, .12)); }
+.bq-stage.is-vase .bq-stem { bottom: 32px; height: 274px; }
 .bq-stage.is-vase .bq-wrap-back-layer,
-.bq-stage.is-vase .bq-wrap-front-layer { width: 72%; max-width: 248px; }
+.bq-stage.is-vase .bq-wrap-front-layer { width: 256px; max-width: 86%; }
 
 .bq-empty { height: 100%; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--ink-3); font-size: 14px; font-weight: 600; }
 
