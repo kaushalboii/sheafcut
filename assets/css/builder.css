@@ -615,6 +615,34 @@
   cursor: pointer;
 }
 .bld-describe button:hover { background: var(--berry); }
+.bld-ask-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.bld-ask-chips button {
+  border: 1px dashed rgba(17, 17, 17, .22);
+  background: #fafafa;
+  color: #333;
+  font: 500 10.5px/1 var(--body);
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.bld-ask-chips button:hover { border-color: #111; color: #111; background: #fff; }
+.bld-sheet-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+.bld-sheet-links button {
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  font: 600 11.5px/1 var(--body);
+  color: #444;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.bld-sheet-links button:hover { color: var(--berry); }
 .bld-presets { display: flex; gap: 5px; flex-wrap: wrap; }
 .bld-preset-btn {
   border: 1px solid var(--rule);

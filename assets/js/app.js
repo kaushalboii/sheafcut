@@ -388,7 +388,11 @@
               <p class="bld-sheet-next">Next: your florist confirms stock and accepts the recipe. You only pay when they accept.</p>
               ${builderState.bunchSent
                 ? `<div class="bld-sent-box">Request sent ✓ Your florist received this ${totalStems}-stem recipe (${wrapObj.label}).</div>`
-                : `<button type="button" class="bld-sheet-cta" data-bld-action="send-bunch" ${totalStems === 0 ? 'disabled' : ''}>Send request · ${fmtMoney(totalINR)}</button>`}
+                : `<button type="button" class="bld-sheet-cta" data-bld-action="send-bunch" ${totalStems < 5 ? 'disabled' : ''}>${totalStems < 5 ? `Add ${5 - totalStems} more stem${5 - totalStems === 1 ? '' : 's'} to request` : `Send request · ${fmtMoney(totalINR)}`}</button>`}
+              <div class="bld-sheet-links">
+                <button type="button" data-bld-action="copy-hint">Drop a hint / copy recipe</button>
+                <button type="button" data-bld-action="clear">Start again</button>
+              </div>
             </div>
           </div>
         </div>`;
@@ -412,10 +416,16 @@
               <input type="text" id="bld-describe-input" placeholder="Describe who it’s for…" value="${builderState.describe.replace(/"/g, '&quot;')}" aria-label="Describe who the bouquet is for" />
               <button type="button" data-bld-action="describe">Make it</button>
             </div>
+            <div class="bld-ask-chips">
+              <button type="button" data-ask-example="Birthday, bright and yellow">Birthday yellow</button>
+              <button type="button" data-ask-example="Sympathy, white, calm">White sympathy</button>
+              <button type="button" data-ask-example="A dozen red roses">Red roses</button>
+            </div>
             <div class="bld-presets">
               ${Object.entries(PRESETS).map(([k, p]) =>
                 `<button type="button" class="bld-preset-btn${builderState.preset === k ? ' on' : ''}" data-preset="${k}">${p.name}</button>`
               ).join('')}
+              <button type="button" class="bld-preset-btn" data-bld-action="surprise">Surprise me</button>
               <button type="button" class="bld-preset-btn" data-bld-action="expand" style="border-color:var(--berry);color:var(--berry)">Full studio ↗</button>
             </div>
             <div class="bld-cats">
@@ -489,7 +499,7 @@
           <button type="button" class="bld-dock-circle" aria-expanded="${builderState.sheet === 'flowers'}" data-sheet-toggle="flowers" aria-label="All flowers and presets" title="All flowers & presets">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 0 1 3 3c0 1.4-1 2.4-2 3 1.4-.5 3-.2 4 1a3 3 0 0 1-2.5 5c-.7 0-1.4-.3-2-.7.6 1 .8 2.3.2 3.5a3 3 0 0 1-5.4 0c-.6-1.2-.4-2.5.2-3.5-.6.4-1.3.7-2 .7a3 3 0 0 1-2.5-5c1-1.2 2.6-1.5 4-1-1-.6-2-1.6-2-3a3 3 0 0 1 3-3z"/></svg>
           </button>
-          <button type="button" class="bld-dock-cta" data-sheet-toggle="bunch" ${totalStems === 0 ? 'disabled' : ''}>Request this bouquet</button>
+          <button type="button" class="bld-dock-cta" data-sheet-toggle="bunch">${totalStems === 0 ? 'Add stems to start' : totalStems < 5 ? `Add ${5 - totalStems} more stem${5 - totalStems === 1 ? '' : 's'}` : 'Request this bouquet'}</button>
           <button type="button" class="bld-dock-circle" aria-expanded="${builderState.sheet === 'wrap'}" data-sheet-toggle="wrap" aria-label="Wrap or vase" title="Wrap or vase">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 4c2.5 2 3.5 5.5 2.5 10-.6 2.5-2.5 4-5.5 4s-4.9-1.5-5.5-4C5.5 12.5 6.5 9 9 7L8 3z"/></svg>
           </button>
@@ -641,7 +651,45 @@
       }
       return true;
     }
+    if (el.dataset.askExample) {
+      builderState.describe = el.dataset.askExample;
+      const picked = composeFromDescription(builderState.describe);
+      if (picked) {
+        snapshot();
+        builderState.preset = null;
+        builderState.wrap = picked.wrap;
+        builderState.ribbon = picked.ribbon;
+        builderState.seed = picked.seed;
+        builderState.recipe = { ...picked.stems };
+        builderState.sheet = null;
+        builderState.animateAll = true;
+        builderState.animateWrap = true;
+        showToast('Arranged from your note.', true);
+        renderBuilderUI();
+      }
+      return true;
+    }
+    if (el.dataset.bldAction === 'copy-hint') {
+      const summary = Object.entries(builderState.recipe)
+        .filter(([, q]) => q > 0)
+        .map(([id, q]) => `${q}x ${STEM_MAP[id].name}`)
+        .join(', ');
+      const txt = `I built a ${getTotalStems()}-stem bouquet (${fmtMoney(getTotalINR())}): ${summary}`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast('Recipe copied to share.', false);
+      renderBuilderUI();
+      return true;
+    }
     if (el.dataset.bldAction === 'shuffle') {
+      // Arrange differently keeps the EXACT flowers chosen and re-arranges positions/angles
+      snapshot();
+      builderState.seed = Math.floor(Math.random() * 90000) + 100;
+      builderState.animateAll = true;
+      showToast('Arranged differently.', true);
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.bldAction === 'surprise') {
       snapshot();
       builderState.seed = Math.floor(Math.random() * 90000) + 100;
       const picks = {};
@@ -649,7 +697,9 @@
       pool.forEach(s => { picks[s.id] = 2 + Math.floor(Math.random() * 3); });
       builderState.recipe = picks;
       builderState.preset = null;
+      builderState.sheet = null;
       builderState.animateAll = true;
+      showToast('Surprise bouquet ready.', true);
       renderBuilderUI();
       return true;
     }
@@ -657,6 +707,9 @@
       snapshot();
       builderState.recipe = {};
       builderState.preset = null;
+      builderState.bunchSent = false;
+      builderState.sheet = null;
+      showToast('Started again.', true);
       renderBuilderUI();
       return true;
     }
