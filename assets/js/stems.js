@@ -79,8 +79,9 @@
     const cls = o.className ? ` class="${o.className}"` : '';
     const style = o.style ? ` style="${o.style}"` : '';
     const loading = o.eager ? '' : ' loading="lazy"';
+    const decoding = o.eager ? 'sync' : 'async';
     const alt = o.alt !== undefined ? o.alt : '';
-    return `<img${cls} src="${src}" srcset="${srcset}" sizes="${sizes}" alt="${alt}" width="540" height="900"${loading} decoding="async"${style}/>`;
+    return `<img${cls} src="${src}" srcset="${srcset}" sizes="${sizes}" alt="${alt}" width="540" height="900"${loading} decoding="${decoding}"${style}/>`;
   }
 
   function renderStemThumbImg(id) {

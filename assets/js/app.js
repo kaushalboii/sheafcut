@@ -23,8 +23,7 @@
   function populateArt() {
     document.querySelectorAll('[data-stem]').forEach(el => {
       const id = el.getAttribute('data-stem');
-      const eager = !el.closest('.final');
-      el.innerHTML = renderStemImg(id, { eager, sizes: '(min-width: 1000px) 230px, 150px' });
+      el.innerHTML = renderStemImg(id, { eager: true, sizes: '(min-width: 1000px) 230px, 150px' });
     });
 
     const step2 = document.getElementById('step2-bouquet');
@@ -97,13 +96,18 @@
         ['rose_peach', 82, 29, 0, 6.8],
         ['hydrangea_pink', 88, 42, 0, 9.1],
         ['cosmos_berry', 93, 38, 0, 7.6],
-        ['delphinium_blue', 98, 88, 0, 10.0]
+        ['delphinium_blue', 98, 88, 0, 10.0],
+        ['lily_apricot', 14, 70, 1, 7.7],
+        ['ranunculus_yellow', 36, 36, 0, 6.9],
+        ['snapdragon_apricot', 50, 86, 1, 8.9],
+        ['dahlia_burgundy', 66, 35, 0, 7.4],
+        ['tulip_purple', 86, 52, 0, 8.1]
       ];
       meadowDefs.forEach(([id, x, h, back, s], i) => {
         const imgWrap = document.createElement('div');
         imgWrap.className = 'ff-stem' + (back ? ' is-back' : '');
         imgWrap.style.cssText = `--x:${x}%;--h:${h}%;--i:${i};--s:${s}s`;
-        imgWrap.innerHTML = renderStemImg(id, { thumb: back === 1, sizes: '180px' });
+        imgWrap.innerHTML = renderStemImg(id, { eager: true, thumb: back === 1, sizes: '180px' });
         meadow.appendChild(imgWrap);
       });
     }
@@ -140,11 +144,18 @@
       stems: { sunflower_gold: 4, rose_yellow: 4, dahlia_gold: 2, tulip_yellow: 2, eucalyptus_olive: 3 }
     },
     ivory: {
-      name: 'White',
-      wrap: 'wrap_berry',
-      ribbon: '#ffdbe4',
+      name: 'All white',
+      wrap: 'wrap_ivory',
+      ribbon: '#97a68d',
       seed: 9012,
       stems: { peony_white: 4, ranunculus_white: 5, lily_white: 2, hydrangea_white: 2, eucalyptus_green: 3 }
+    },
+    moody: {
+      name: 'Moody',
+      wrap: 'wrap_berry',
+      ribbon: '#ffdbe4',
+      seed: 7319,
+      stems: { rose_red: 5, dahlia_burgundy: 3, peony_berry: 3, cosmos_berry: 3, tulip_purple: 2, eucalyptus_emerald: 4 }
     }
   };
 
@@ -175,6 +186,42 @@
     ['greens', 'Greens']
   ];
 
+  const COLOR_FILTERS = [
+    ['all', 'All', null],
+    ['pink', 'Pink', '#f1a7be'],
+    ['white', 'White', '#f7f3ea'],
+    ['peach', 'Peach', '#f4a37d'],
+    ['red', 'Red', '#9e1c36'],
+    ['yellow', 'Yellow', '#f4bd28'],
+    ['blue', 'Blue/Lilac', '#8ab0e6'],
+    ['green', 'Green', '#6b9180']
+  ];
+
+  function stemColorGroup(id) {
+    if (/pink|blush|stargazer/.test(id)) return 'pink';
+    if (/white|ivory|snow|cream/.test(id)) return 'white';
+    if (/peach|apricot|coral|orange|rust/.test(id)) return 'peach';
+    if (/red|berry|burgundy/.test(id)) return 'red';
+    if (/yellow|gold|sunny|butter|amber/.test(id)) return 'yellow';
+    if (/blue|lilac|purple/.test(id)) return 'blue';
+    if (/green|olive|emerald|eucalyptus/.test(id)) return 'green';
+    return 'pink';
+  }
+
+  function composeFromDescription(text) {
+    const t = (text || '').toLowerCase();
+    if (!t.trim()) return null;
+    if (/sympathy|funeral|white|ivory|calm/.test(t)) return PRESETS.ivory;
+    if (/red|valentine|anniversary|romantic/.test(t)) {
+      return { name: 'Red roses', wrap: 'wrap_ivory', ribbon: '#8f1d45', seed: 1402, stems: { rose_red: 12, eucalyptus_green: 4 } };
+    }
+    if (/moody|dark|plum|burgundy|deep/.test(t)) return PRESETS.moody;
+    if (/yellow|sun|bright|birthday|cheerful/.test(t)) return PRESETS.sunny;
+    if (/blue|lilac|meadow|wild|garden/.test(t)) return PRESETS.meadow;
+    if (/peach|orange|warm|sunset|autumn/.test(t)) return PRESETS.sunset;
+    return PRESETS.blush;
+  }
+
   const builderState = {
     preset: 'blush',
     wrap: PRESETS.blush.wrap,
@@ -182,7 +229,10 @@
     fullness: 1.0,
     seed: PRESETS.blush.seed,
     category: 'all',
+    color: 'all',
     search: '',
+    describe: '',
+    cardMessage: '',
     sheet: null, // null | 'presets' | 'wrap'
     recipe: { ...PRESETS.blush.stems },
     history: [],
@@ -216,8 +266,9 @@
     const q = builderState.search.trim().toLowerCase();
     return STEMS.filter(s => {
       const catOk = builderState.category === 'all' || s.category === builderState.category;
+      const colOk = builderState.color === 'all' || stemColorGroup(s.id) === builderState.color;
       const qOk = !q || s.name.toLowerCase().includes(q) || s.category.includes(q);
-      return catOk && qOk;
+      return catOk && colOk && qOk;
     });
   }
 
@@ -274,6 +325,10 @@
           <span>Presets & all 45 flowers</span>
           <button type="button" class="bld-sheet-close" data-sheet-close aria-label="Close">×</button>
         </div>
+        <div class="bld-describe">
+          <input type="text" id="bld-describe-input" placeholder="Describe who it’s for (e.g. bright yellow birthday)…" value="${builderState.describe.replace(/"/g, '&quot;')}" aria-label="Describe who the bouquet is for" />
+          <button type="button" data-bld-action="describe">Make it</button>
+        </div>
         <div class="bld-presets">
           ${Object.entries(PRESETS).map(([k, p]) =>
             `<button type="button" class="bld-preset-btn${builderState.preset === k ? ' on' : ''}" data-preset="${k}">${p.name}</button>`
@@ -285,7 +340,13 @@
             `<button type="button" class="bld-cat${builderState.category === id ? ' on' : ''}" data-cat="${id}">${label}</button>`
           ).join('')}
         </div>
+        <div class="bld-colors">
+          ${COLOR_FILTERS.map(([id, label, swatch]) =>
+            `<button type="button" class="bld-color-chip${builderState.color === id ? ' on' : ''}" data-color="${id}">${swatch ? `<i style="background:${swatch}"></i>` : ''}${label}</button>`
+          ).join('')}
+        </div>
         <div class="bld-sheet-grid">${renderStemCardsHTML(getFilteredStems())}</div>
+        <input type="text" class="bld-card-note" id="bld-card-note-input" placeholder="Optional card message (carried to request)…" value="${builderState.cardMessage.replace(/"/g, '&quot;')}" aria-label="Optional card message" />
       </div>`;
   }
 
@@ -418,6 +479,27 @@
       renderBuilderUI();
       return true;
     }
+    if (el.dataset.color) {
+      builderState.color = el.dataset.color;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.bldAction === 'describe') {
+      const inp = document.getElementById('bld-describe-input');
+      if (inp) builderState.describe = inp.value;
+      const picked = composeFromDescription(builderState.describe);
+      if (picked) {
+        snapshot();
+        builderState.preset = null;
+        builderState.wrap = picked.wrap;
+        builderState.ribbon = picked.ribbon;
+        builderState.seed = picked.seed;
+        builderState.recipe = { ...picked.stems };
+        builderState.sheet = null;
+        renderBuilderUI();
+      }
+      return true;
+    }
     if (el.dataset.inc) {
       if (getTotalStems() >= 30) return true;
       snapshot();
@@ -486,6 +568,17 @@
     mount.addEventListener('click', e => {
       const target = e.target.closest('button, [data-remove-stem]');
       if (target) handleBuilderAction(target);
+    });
+    mount.addEventListener('input', e => {
+      if (e.target.id === 'bld-describe-input') builderState.describe = e.target.value;
+      if (e.target.id === 'bld-card-note-input') builderState.cardMessage = e.target.value;
+    });
+    mount.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.id === 'bld-describe-input') {
+        e.preventDefault();
+        const btn = mount.querySelector('[data-bld-action="describe"]');
+        if (btn) handleBuilderAction(btn);
+      }
     });
   }
 
@@ -839,7 +932,7 @@
       <div class="rcp-modal-total"><span>Total guide price</span><span>${fmtMoney(getTotalINR())}</span></div>
       <form class="modal-form" id="recipe-send-form">
         <label>Delivery date <input required type="date" /></label>
-        <label>Handwritten card message <textarea rows="2" placeholder="Happy birthday! Hope these brighten your week."></textarea></label>
+        <label>Handwritten card message <textarea rows="2" placeholder="Happy birthday! Hope these brighten your week.">${builderState.cardMessage.replace(/</g, '&lt;')}</textarea></label>
         <button type="submit" class="btn btn-start">Send recipe to florist</button>
       </form>
       <div id="recipe-ok" class="modal-success" hidden></div>
@@ -864,6 +957,30 @@
     else if (kind === 'embed') openEmbedModal();
     else if (kind === 'calculator') openCalculatorModal();
     else if (kind === 'studio') openExpandedStudioModal();
+    else if (kind === 'compare') {
+      openModal(`
+        <h2>Why independent florists choose sheafcut</h2>
+        <p class="modal-sub">One transparent monthly fee (${CURRENCIES[activeCurrency].monthly}/mo) with zero commission on orders, a live stem-by-stem bouquet builder, delivery round management, and full data export.</p>
+        <div class="rcp-modal-list" style="max-height:none">
+          <li><span>Order commission</span><b>0% always</b></li>
+          <li><span>Bouquet builder included</span><b>45+ customizable stems</b></li>
+          <li><span>Existing site embed</span><b>Shopify / Woo / Webflow</b></li>
+          <li><span>Cash on delivery</span><b>Enabled day one</b></li>
+          <li><span>Lock-in / contract</span><b>None — export anytime</b></li>
+        </div>
+      `);
+    } else if (kind === 'legal') {
+      openModal(`
+        <h2>Terms &amp; Privacy</h2>
+        <p class="modal-sub">sheafcut.florist respects your shop data. Every florist keeps 100% ownership of their orders, customer records, and product photos.</p>
+        <div class="rcp-modal-list" style="max-height:none">
+          <li><span>Contact</span><b>hello@sheafcut.florist</b></li>
+          <li><span>Billing</span><b>Month-to-month, cancel anytime</b></li>
+          <li><span>Data export</span><b>Download all records anytime</b></li>
+          <li><span>Card payments</span><b>Direct to your bank account</b></li>
+        </div>
+      `);
+    }
   });
 
   /* --- Scroll Reveal, Parallax & Interactive Meadow ----------------------------------------- */
@@ -954,19 +1071,27 @@
       const r = finalStems.getBoundingClientRect();
       if (r.bottom < -200 || r.top > innerHeight + 200) return;
       const mid = innerHeight / 2;
-      finalStems.style.setProperty('--drift', ((r.top + r.height / 2 - mid) * -0.07).toFixed(1) + 'px');
+      const shift = Math.max(-28, Math.min(28, (r.top + r.height / 2 - mid) * -0.05));
+      finalStems.style.setProperty('--drift', shift.toFixed(1) + 'px');
     };
     addEventListener('scroll', () => { if (!pending) pending = requestAnimationFrame(onScroll); }, { passive: true });
     onScroll();
 
     const meadow = document.getElementById('ff-meadow');
     if (meadow) {
+      const checkMeadow = () => {
+        if (meadow.classList.contains('is-in')) return;
+        const r = meadow.getBoundingClientRect();
+        if (r.top < window.innerHeight + 120) meadow.classList.add('is-in');
+      };
       new IntersectionObserver((es, obs) => {
         if (es[0].isIntersecting) {
           meadow.classList.add('is-in');
           obs.disconnect();
         }
-      }, { threshold: 0.16 }).observe(meadow);
+      }, { threshold: 0.05 }).observe(meadow);
+      checkMeadow();
+      addEventListener('scroll', checkMeadow, { passive: true });
 
       if (fine) {
         let centres = [];

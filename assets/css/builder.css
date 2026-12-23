@@ -171,6 +171,18 @@
 .bld-sheet-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; }
 .bld-sheet-close { border: 0; background: var(--paper-2); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 700; }
 .bld-sheet-grid { overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding-bottom: 4px; }
+.bld-describe { display: flex; gap: 6px; }
+.bld-describe input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 999px; font: 400 11.5px var(--body); background: var(--paper-2); color: var(--ink); }
+.bld-describe input:focus { outline: none; border-color: var(--berry); background: #fff; }
+.bld-describe button { flex: none; border: 0; background: var(--ink); color: #fff; font: 700 11px/1 var(--body); padding: 0 12px; border-radius: 999px; cursor: pointer; }
+.bld-describe button:hover { background: var(--berry); }
+.bld-colors { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.bld-colors::-webkit-scrollbar { display: none; }
+.bld-color-chip { flex: none; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--rule); background: #fff; color: var(--ink-2); font: 700 10.5px/1 var(--body); padding: 4px 8px; border-radius: 999px; cursor: pointer; }
+.bld-color-chip i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+.bld-color-chip.on { background: var(--pink-soft); border-color: var(--berry); color: var(--berry); }
+.bld-card-note { width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 10px; font: 400 11.5px var(--body); color: var(--ink); background: #fff; }
+.bld-card-note:focus { outline: none; border-color: var(--berry); }
 
 .bld-presets { display: flex; gap: 5px; flex-wrap: wrap; }
 .bld-preset-btn { border: 1px solid var(--rule); background: #fff; color: var(--ink); font: 700 11px/1 var(--body); padding: 6px 10px; border-radius: 999px; cursor: pointer; }
