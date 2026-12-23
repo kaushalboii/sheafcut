@@ -233,11 +233,24 @@
     search: '',
     describe: '',
     cardMessage: '',
-    sheet: null, // null | 'presets' | 'wrap'
+    sheet: null, // null | 'flowers' | 'wrap' | 'bunch'
+    bunchSent: false,
+    toast: null, // { text, canUndo }
     recipe: { ...PRESETS.blush.stems },
     history: [],
     lastAdded: null
   };
+  let toastTimer = null;
+
+  function showToast(text, canUndo) {
+    builderState.toast = { text, canUndo: !!canUndo };
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      builderState.toast = null;
+      const el = document.querySelector('#live-builder .bld-toast');
+      if (el) el.remove();
+    }, 3600);
+  }
 
   function snapshot() {
     builderState.history.push({
@@ -262,10 +275,25 @@
     return sum + (sum > 0 && w ? w.fee : 0);
   }
 
+  function renderTileHTML(s, showPrice) {
+    const qty = builderState.recipe[s.id] || 0;
+    return `
+      <div class="bld-tile${qty > 0 ? ' is-in' : ''}">
+        ${qty > 0 ? `<button type="button" class="bld-tile-less" data-dec="${s.id}" aria-label="Take out one ${s.name}"><b>−</b></button><span class="bld-tile-n">${qty}</span>` : ''}
+        <button type="button" class="bld-tile-add" data-inc="${s.id}" title="Add ${s.name} (${fmtMoney(s.price)})">
+          <span class="bld-tile-pic">${renderStemThumbImg(s.id)}</span>
+          <small>${s.name}</small>
+          ${showPrice ? `<small class="bld-price-sub">${fmtMoney(s.price)}</small>` : ''}
+        </button>
+      </div>`;
+  }
+
   function getFilteredStems() {
     const q = builderState.search.trim().toLowerCase();
     return STEMS.filter(s => {
-      const catOk = builderState.category === 'all' || s.category === builderState.category;
+      const catOk =
+        builderState.category === 'all' ||
+        (builderState.category === 'mine' ? (builderState.recipe[s.id] || 0) > 0 : s.category === builderState.category);
       const colOk = builderState.color === 'all' || stemColorGroup(s.id) === builderState.color;
       const qOk = !q || s.name.toLowerCase().includes(q) || s.category.includes(q);
       return catOk && colOk && qOk;
@@ -298,55 +326,111 @@
   }
 
   function renderPhoneSheetHTML() {
-    if (!builderState.sheet) return '<div class="bld-sheet" hidden></div>';
+    if (!builderState.sheet) return '<div class="bld-sheet-backdrop" hidden></div>';
+    const totalStems = getTotalStems();
+    const totalINR = getTotalINR();
+    const wrapObj = WRAPS.find(w => w.id === builderState.wrap) || WRAPS[0];
+
     if (builderState.sheet === 'wrap') {
       return `
-        <div class="bld-sheet">
-          <div class="bld-sheet-head">
-            <span>Wrap, vase & ribbon</span>
-            <button type="button" class="bld-sheet-close" data-sheet-close aria-label="Close">×</button>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">
-            ${WRAPS.map(w => `
-              <button type="button" class="bld-wrap-btn${builderState.wrap === w.id ? ' on' : ''}" data-wrap="${w.id}">
-                <i style="background:${w.swatch}"></i>${w.label}
-              </button>`).join('')}
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
-            <span style="font-size:11.5px;font-weight:700;color:var(--ink-2)">Ribbon:</span>
-            ${RIBBONS.map(r => `
-              <button type="button" class="rib-dot${builderState.ribbon === r.color ? ' on' : ''}" data-ribbon="${r.color}" style="background:${r.color}" title="${r.label}" aria-label="${r.label} ribbon"></button>`).join('')}
+        <div class="bld-sheet-backdrop" data-sheet-backdrop>
+          <div class="bld-sheet" role="dialog" aria-label="Wrap or vase">
+            <div class="bld-sheet-head">
+              <h3>Wrap or vase</h3>
+              <button type="button" class="bld-sheet-done" data-sheet-close>Done</button>
+            </div>
+            <div class="bld-sheet-scroll">
+              <div class="bld-holder-grid">
+                ${WRAPS.map(w => `
+                  <button type="button" class="bld-holder-card${builderState.wrap === w.id ? ' on' : ''}" data-wrap="${w.id}">
+                    <span class="bld-holder-pic">
+                      <img src="./assets/containers/${w.id}_back.webp" alt="" loading="eager" decoding="sync"/>
+                      <img src="./assets/containers/${w.id}_front.webp" alt="${w.label}" loading="eager" decoding="sync"/>
+                    </span>
+                    ${w.label}
+                    <small>${w.id === 'wrap_ivory' ? 'Included' : `+${fmtMoney(w.fee)}`}</small>
+                  </button>`).join('')}
+              </div>
+            </div>
           </div>
         </div>`;
     }
+
+    if (builderState.sheet === 'bunch') {
+      const items = Object.entries(builderState.recipe)
+        .filter(([, q]) => q > 0)
+        .map(([id, q]) => `
+          <li>
+            <span class="bld-row-name">${STEM_MAP[id].name} <small style="color:#6b6b6b">· ${fmtMoney(STEM_MAP[id].price * q)}</small></span>
+            <span class="bld-row-step">
+              <button type="button" data-dec="${id}" aria-label="Remove one ${STEM_MAP[id].name}">−</button>
+              <b>${q}</b>
+              <button type="button" data-inc="${id}" aria-label="Add one ${STEM_MAP[id].name}">+</button>
+            </span>
+          </li>`).join('');
+      return `
+        <div class="bld-sheet-backdrop" data-sheet-backdrop>
+          <div class="bld-sheet" role="dialog" aria-label="Your bunch">
+            <div class="bld-sheet-head">
+              <h3>Your bunch</h3>
+              <button type="button" class="bld-sheet-done" data-sheet-close>Close</button>
+            </div>
+            <div class="bld-sheet-scroll">
+              ${items ? `<ul class="bld-rows">${items}</ul>` : `<p class="bld-sheet-next">Nothing in your bunch yet. Tap any flower to add it.</p>`}
+              <div class="bld-holder-row">
+                <span><b>${wrapObj.label}</b> · ${wrapObj.id === 'wrap_ivory' ? 'included' : fmtMoney(wrapObj.fee)}</span>
+                <button type="button" data-sheet-toggle="wrap">Change</button>
+              </div>
+              <textarea class="bld-card-note" id="bld-card-note-input" rows="2" placeholder="Optional card message (carried to checkout)…" aria-label="Card message">${builderState.cardMessage.replace(/</g, '&lt;')}</textarea>
+              <div class="bld-sheet-total"><span>Total</span><span>${fmtMoney(totalINR)}</span></div>
+              <p class="bld-sheet-next">Next: your florist confirms stock and accepts the recipe. You only pay when they accept.</p>
+              ${builderState.bunchSent
+                ? `<div class="bld-sent-box">Request sent ✓ Your florist received this ${totalStems}-stem recipe (${wrapObj.label}).</div>`
+                : `<button type="button" class="bld-sheet-cta" data-bld-action="send-bunch" ${totalStems === 0 ? 'disabled' : ''}>Send request · ${fmtMoney(totalINR)}</button>`}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const filtered = getFilteredStems();
+    const sheetCats = [
+      ['all', 'Everything'],
+      ['mine', `In bunch (${Object.values(builderState.recipe).filter(v => v > 0).length})`],
+      ...CATEGORIES.filter(([id]) => id !== 'all')
+    ];
     return `
-      <div class="bld-sheet">
-        <div class="bld-sheet-head">
-          <span>Presets & all 45 flowers</span>
-          <button type="button" class="bld-sheet-close" data-sheet-close aria-label="Close">×</button>
+      <div class="bld-sheet-backdrop" data-sheet-backdrop>
+        <div class="bld-sheet" role="dialog" aria-label="All flowers">
+          <div class="bld-sheet-head">
+            <h3>All flowers</h3>
+            <button type="button" class="bld-sheet-done" data-sheet-close>Done</button>
+          </div>
+          <div class="bld-sheet-scroll">
+            <div class="bld-describe">
+              <input type="text" id="bld-describe-input" placeholder="Describe who it’s for…" value="${builderState.describe.replace(/"/g, '&quot;')}" aria-label="Describe who the bouquet is for" />
+              <button type="button" data-bld-action="describe">Make it</button>
+            </div>
+            <div class="bld-presets">
+              ${Object.entries(PRESETS).map(([k, p]) =>
+                `<button type="button" class="bld-preset-btn${builderState.preset === k ? ' on' : ''}" data-preset="${k}">${p.name}</button>`
+              ).join('')}
+              <button type="button" class="bld-preset-btn" data-bld-action="expand" style="border-color:var(--berry);color:var(--berry)">Full studio ↗</button>
+            </div>
+            <div class="bld-cats">
+              ${sheetCats.map(([id, label]) =>
+                `<button type="button" class="bld-cat${builderState.category === id ? ' on' : ''}" data-cat="${id}">${label}</button>`
+              ).join('')}
+            </div>
+            <div class="bld-colors">
+              ${COLOR_FILTERS.map(([id, label, swatch]) =>
+                `<button type="button" class="bld-color-chip${builderState.color === id ? ' on' : ''}" data-color="${id}">${swatch ? `<i style="background:${swatch}"></i>` : ''}${label}</button>`
+              ).join('')}
+            </div>
+            <div class="bld-tile-grid">
+              ${filtered.length ? filtered.map(s => renderTileHTML(s, true)).join('') : `<p class="bld-sheet-next" style="grid-column:1/-1;text-align:center">No flowers match this colour.</p>`}
+            </div>
+          </div>
         </div>
-        <div class="bld-describe">
-          <input type="text" id="bld-describe-input" placeholder="Describe who it’s for (e.g. bright yellow birthday)…" value="${builderState.describe.replace(/"/g, '&quot;')}" aria-label="Describe who the bouquet is for" />
-          <button type="button" data-bld-action="describe">Make it</button>
-        </div>
-        <div class="bld-presets">
-          ${Object.entries(PRESETS).map(([k, p]) =>
-            `<button type="button" class="bld-preset-btn${builderState.preset === k ? ' on' : ''}" data-preset="${k}">${p.name}</button>`
-          ).join('')}
-          <button type="button" class="bld-preset-btn" data-bld-action="expand" style="border-color:var(--berry);color:var(--berry)">Full studio ↗</button>
-        </div>
-        <div class="bld-cats">
-          ${CATEGORIES.map(([id, label]) =>
-            `<button type="button" class="bld-cat${builderState.category === id ? ' on' : ''}" data-cat="${id}">${label}</button>`
-          ).join('')}
-        </div>
-        <div class="bld-colors">
-          ${COLOR_FILTERS.map(([id, label, swatch]) =>
-            `<button type="button" class="bld-color-chip${builderState.color === id ? ' on' : ''}" data-color="${id}">${swatch ? `<i style="background:${swatch}"></i>` : ''}${label}</button>`
-          ).join('')}
-        </div>
-        <div class="bld-sheet-grid">${renderStemCardsHTML(getFilteredStems())}</div>
-        <input type="text" class="bld-card-note" id="bld-card-note-input" placeholder="Optional card message (carried to request)…" value="${builderState.cardMessage.replace(/"/g, '&quot;')}" aria-label="Optional card message" />
       </div>`;
   }
 
@@ -356,7 +440,7 @@
     const totalStems = getTotalStems();
     const totalINR = getTotalINR();
 
-    // Order strip so active stems are first, then remaining 45 varieties
+    // Order strip so active stems appear first, followed by remaining 45 varieties
     const orderedStems = [...STEMS].sort((a, b) => {
       const qa = builderState.recipe[a.id] || 0;
       const qb = builderState.recipe[b.id] || 0;
@@ -370,7 +454,9 @@
     mount.innerHTML = `
       <div class="bld-app">
         <div class="bld-top-summary">
-          <span>${totalStems} stem${totalStems === 1 ? '' : 's'} · ${fmtMoney(totalINR)}</span>
+          <button type="button" class="bld-top-btn" data-sheet-toggle="bunch" title="Open your bunch summary">
+            ${totalStems} stem${totalStems === 1 ? '' : 's'} · ${fmtMoney(totalINR)}
+          </button>
         </div>
         <div class="bld-canvas">
           ${renderBouquetHTML(builderState.recipe, {
@@ -381,34 +467,26 @@
             animateId: builderState.lastAdded,
             interactive: true
           })}
-          <button type="button" class="bld-canvas-btn bld-undo-btn" data-bld-action="undo" ${builderState.history.length === 0 ? 'disabled' : ''} aria-label="Undo last change" title="Undo">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
-          </button>
-          <button type="button" class="bld-canvas-btn bld-shuffle-btn" data-bld-action="shuffle" aria-label="Shuffle bouquet" title="Shuffle bouquet">
+          ${builderState.toast ? `
+            <div class="bld-toast" role="status" aria-live="polite">
+              <span>${builderState.toast.text}</span>
+              ${builderState.toast.canUndo ? `<button type="button" data-bld-action="undo">Undo</button>` : ''}
+            </div>` : ''}
+          <button type="button" class="bld-shuffle-btn" data-bld-action="shuffle" aria-label="Arrange differently" title="Arrange differently">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
           </button>
         </div>
         <p class="bld-hint">Tap a flower in the bouquet to take it out</p>
         <div class="bld-strip" aria-label="Pick flower stems">
-          ${orderedStems.map(s => {
-            const qty = builderState.recipe[s.id] || 0;
-            return `
-              <div class="bld-circle-item${qty > 0 ? ' has-qty' : ''}">
-                ${qty > 0 ? `<button type="button" class="bld-minus-badge" data-dec="${s.id}" aria-label="Remove ${s.name}">−</button><span class="bld-qty-badge">${qty}</span>` : ''}
-                <button type="button" class="bld-circle-btn" data-inc="${s.id}" title="Add ${s.name} (${fmtMoney(s.price)})">
-                  ${renderStemThumbImg(s.id)}
-                </button>
-                <span class="bld-circle-name">${s.name}</span>
-              </div>`;
-          }).join('')}
+          ${orderedStems.map(s => renderTileHTML(s, false)).join('')}
         </div>
         ${renderPhoneSheetHTML()}
         <div class="bld-dock">
-          <button type="button" class="bld-dock-circle${builderState.sheet === 'presets' ? ' on' : ''}" data-sheet-toggle="presets" aria-label="Presets and flower categories" title="Presets & all 45 flowers">
+          <button type="button" class="bld-dock-circle" aria-expanded="${builderState.sheet === 'flowers'}" data-sheet-toggle="flowers" aria-label="All flowers and presets" title="All flowers & presets">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 0 1 3 3c0 1.4-1 2.4-2 3 1.4-.5 3-.2 4 1a3 3 0 0 1-2.5 5c-.7 0-1.4-.3-2-.7.6 1 .8 2.3.2 3.5a3 3 0 0 1-5.4 0c-.6-1.2-.4-2.5.2-3.5-.6.4-1.3.7-2 .7a3 3 0 0 1-2.5-5c1-1.2 2.6-1.5 4-1-1-.6-2-1.6-2-3a3 3 0 0 1 3-3z"/></svg>
           </button>
-          <button type="button" class="bld-dock-cta" data-bld-action="request" ${totalStems === 0 ? 'disabled' : ''}>Request this bouquet</button>
-          <button type="button" class="bld-dock-circle${builderState.sheet === 'wrap' ? ' on' : ''}" data-sheet-toggle="wrap" aria-label="Choose wrap or vase" title="Wrap, vase & ribbon">
+          <button type="button" class="bld-dock-cta" data-sheet-toggle="bunch" ${totalStems === 0 ? 'disabled' : ''}>Request this bouquet</button>
+          <button type="button" class="bld-dock-circle" aria-expanded="${builderState.sheet === 'wrap'}" data-sheet-toggle="wrap" aria-label="Wrap or vase" title="Wrap or vase">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 4c2.5 2 3.5 5.5 2.5 10-.6 2.5-2.5 4-5.5 4s-4.9-1.5-5.5-4C5.5 12.5 6.5 9 9 7L8 3z"/></svg>
           </button>
         </div>
@@ -431,17 +509,25 @@
       if (next === 0) delete builderState.recipe[id];
       else builderState.recipe[id] = next;
       builderState.preset = null;
+      builderState.bunchSent = false;
+      showToast(`One ${STEM_MAP[id]?.name || 'stem'} taken out.`, true);
       renderBuilderUI();
       return true;
     }
     if (el.dataset.sheetToggle) {
       const target = el.dataset.sheetToggle;
       builderState.sheet = builderState.sheet === target ? null : target;
+      builderState.bunchSent = false;
       renderBuilderUI();
       return true;
     }
     if (el.hasAttribute('data-sheet-close')) {
       builderState.sheet = null;
+      renderBuilderUI();
+      return true;
+    }
+    if (el.dataset.bldAction === 'send-bunch') {
+      builderState.bunchSent = true;
       renderBuilderUI();
       return true;
     }
@@ -501,12 +587,18 @@
       return true;
     }
     if (el.dataset.inc) {
-      if (getTotalStems() >= 30) return true;
+      if (getTotalStems() >= 30) {
+        showToast('Biggest bunch: 30 stems.', false);
+        renderBuilderUI();
+        return true;
+      }
       snapshot();
       const id = el.dataset.inc;
       builderState.recipe[id] = (builderState.recipe[id] || 0) + 1;
       builderState.preset = null;
+      builderState.bunchSent = false;
       builderState.lastAdded = id;
+      showToast(`${STEM_MAP[id]?.name || 'Stem'} added.`, true);
       renderBuilderUI();
       return true;
     }
@@ -517,6 +609,8 @@
       if (next === 0) delete builderState.recipe[id];
       else builderState.recipe[id] = next;
       builderState.preset = null;
+      builderState.bunchSent = false;
+      showToast(`One ${STEM_MAP[id]?.name || 'stem'} taken out.`, true);
       renderBuilderUI();
       return true;
     }
@@ -566,6 +660,11 @@
     const mount = document.getElementById('live-builder');
     if (!mount) return;
     mount.addEventListener('click', e => {
+      if (e.target.hasAttribute('data-sheet-backdrop')) {
+        builderState.sheet = null;
+        renderBuilderUI();
+        return;
+      }
       const target = e.target.closest('button, [data-remove-stem]');
       if (target) handleBuilderAction(target);
     });
