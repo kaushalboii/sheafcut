@@ -1,20 +1,20 @@
-/* Sheafcut Florist — 45 Photorealistic Cutout Flower Stems & Lush Domed Bouquet Renderer */
+/* Sheafcut Florist — 45 Photorealistic Cutout Flower Stems & Dense Hand-Tied Bouquet Renderer */
 
 (function (global) {
   'use strict';
 
   const STEMS = [
-    // Roses & Peonies
+    // Core Bouquet Classics first
     { id: 'rose_blush', name: 'Blush rose', category: 'roses', price: 150, height: 0.95, layer: 'front', color: '#f5c2ca' },
-    { id: 'peony_pink', name: 'Pink peony', category: 'roses', price: 220, height: 1.00, layer: 'front', color: '#f1a7be' },
-    { id: 'ranunculus_pink', name: 'Pink ranunculus', category: 'seasonal', price: 145, height: 0.91, layer: 'front', color: '#ec92b2' },
-    { id: 'ranunculus_white', name: 'White ranunculus', category: 'seasonal', price: 140, height: 0.91, layer: 'front', color: '#f7f3ea' },
-    { id: 'eucalyptus_green', name: 'Eucalyptus', category: 'greens', price: 85, height: 1.10, layer: 'back', color: '#6b9180' },
+    { id: 'ranunculus_pink', name: 'Pink ranunculus', category: 'seasonal', price: 145, height: 0.92, layer: 'front', color: '#ec92b2' },
+    { id: 'peony_pink', name: 'Pink peony', category: 'roses', price: 220, height: 1.00, layer: 'mid', color: '#f1a7be' },
+    { id: 'ranunculus_white', name: 'White ranunculus', category: 'seasonal', price: 140, height: 0.92, layer: 'mid', color: '#f7f3ea' },
+    { id: 'eucalyptus_green', name: 'Eucalyptus', category: 'greens', price: 85, height: 1.12, layer: 'back', color: '#6b9180' },
 
+    // Roses & Peonies
     { id: 'peony_coral', name: 'Coral peony', category: 'roses', price: 240, height: 0.98, layer: 'front', color: '#ea7e68' },
     { id: 'peony_berry', name: 'Berry peony', category: 'roses', price: 250, height: 0.98, layer: 'front', color: '#a8224c' },
     { id: 'peony_white', name: 'Ivory peony', category: 'roses', price: 230, height: 0.99, layer: 'front', color: '#f3ece4' },
-
     { id: 'rose_red', name: 'Velvet red rose', category: 'roses', price: 170, height: 0.95, layer: 'front', color: '#9e1c36' },
     { id: 'rose_peach', name: 'Peach rose', category: 'roses', price: 160, height: 0.95, layer: 'front', color: '#f4a37d' },
     { id: 'rose_yellow', name: 'Golden rose', category: 'roses', price: 155, height: 0.94, layer: 'front', color: '#f4cf58' },
@@ -102,36 +102,34 @@
   function getWrapSVG(wrap, ribbonColor) {
     wrapUid += 1;
     const u = wrapUid;
-    const isVase = wrap === 'vase_glass' || wrap === 'vase_ceramic';
     if (wrap === 'vase_glass') {
       return {
-        back: `<svg viewBox="0 0 280 260" aria-hidden="true">
-          <ellipse cx="140" cy="84" rx="56" ry="11" fill="#d9ecee" fill-opacity="0.55" stroke="#a6c6ca" stroke-width="1.4"/>
+        back: `<svg viewBox="0 0 300 280" aria-hidden="true">
+          <ellipse cx="150" cy="96" rx="58" ry="11" fill="#d9ecee" fill-opacity="0.55" stroke="#a6c6ca" stroke-width="1.4"/>
         </svg>`,
-        front: `<svg viewBox="0 0 280 220" aria-hidden="true">
+        front: `<svg viewBox="0 0 300 250" aria-hidden="true">
           <defs>
             <linearGradient id="vg_${u}" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="rgba(225,244,246,0.65)"/>
+              <stop offset="0%" stop-color="rgba(225,244,246,0.68)"/>
               <stop offset="30%" stop-color="rgba(248,254,255,0.22)"/>
               <stop offset="75%" stop-color="rgba(205,232,235,0.34)"/>
               <stop offset="100%" stop-color="rgba(180,214,218,0.62)"/>
             </linearGradient>
           </defs>
-          <path d="M84 44 C78 96, 62 140, 76 196 C88 212, 192 212, 204 196 C218 140, 202 96, 196 44 Z" fill="url(#vg_${u})" stroke="rgba(130,170,176,0.75)" stroke-width="1.6"/>
-          <path d="M75 112 C70 144, 70 174, 80 194 C94 206, 186 206, 200 194 C210 174, 210 144, 205 112 C174 120, 106 120, 75 112 Z" fill="rgba(162,212,216,0.36)"/>
-          <ellipse cx="140" cy="44" rx="56" ry="10" fill="none" stroke="rgba(130,170,176,0.78)" stroke-width="1.8"/>
-          <path d="M98 62 C91 108, 86 150, 96 188" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity="0.65" fill="none"/>
-          <path d="M180 68 C184 106, 188 138, 182 176" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+          <path d="M92 52 C86 108, 70 156, 84 218 C96 234, 204 234, 216 218 C230 156, 214 108, 208 52 Z" fill="url(#vg_${u})" stroke="rgba(130,170,176,0.75)" stroke-width="1.6"/>
+          <path d="M83 128 C78 162, 78 194, 88 214 C102 226, 198 226, 212 214 C222 194, 222 162, 217 128 C184 136, 116 136, 83 128 Z" fill="rgba(162,212,216,0.36)"/>
+          <ellipse cx="150" cy="52" rx="58" ry="10" fill="none" stroke="rgba(130,170,176,0.78)" stroke-width="1.8"/>
+          <path d="M106 72 C99 120, 94 166, 104 206" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity="0.65" fill="none"/>
         </svg>`
       };
     }
     if (wrap === 'vase_ceramic') {
       const rib = ribbonColor || '#8f1d45';
       return {
-        back: `<svg viewBox="0 0 280 260" aria-hidden="true">
-          <ellipse cx="140" cy="82" rx="54" ry="11" fill="#dcd4c8" stroke="#bfb5a6" stroke-width="1.4"/>
+        back: `<svg viewBox="0 0 300 280" aria-hidden="true">
+          <ellipse cx="150" cy="94" rx="56" ry="11" fill="#dcd4c8" stroke="#bfb5a6" stroke-width="1.4"/>
         </svg>`,
-        front: `<svg viewBox="0 0 280 220" aria-hidden="true">
+        front: `<svg viewBox="0 0 300 250" aria-hidden="true">
           <defs>
             <linearGradient id="vc_${u}" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#f7f4ee"/>
@@ -139,54 +137,61 @@
               <stop offset="100%" stop-color="#ded5c7"/>
             </linearGradient>
           </defs>
-          <path d="M86 40 C82 90, 64 136, 78 196 C90 212, 190 212, 202 196 C216 136, 198 90, 194 40 Z" fill="url(#vc_${u})" stroke="#c9bfb0" stroke-width="1.5"/>
-          <ellipse cx="140" cy="40" rx="54" ry="9.5" fill="#e5ddd0" stroke="#c7bdb0" stroke-width="1.5"/>
-          <path d="M79 144 Q140 155 201 144" stroke="${rib}" stroke-width="4" opacity="0.45" fill="none"/>
+          <path d="M94 48 C90 102, 72 152, 86 218 C98 234, 202 234, 214 218 C228 152, 210 102, 206 48 Z" fill="url(#vc_${u})" stroke="#c9bfb0" stroke-width="1.5"/>
+          <ellipse cx="150" cy="48" rx="56" ry="9.5" fill="#e5ddd0" stroke="#c7bdb0" stroke-width="1.5"/>
+          <path d="M87 156 Q150 168 213 156" stroke="${rib}" stroke-width="4" opacity="0.45" fill="none"/>
         </svg>`
       };
     }
 
     const palettes = {
-      wrap_ivory: { back: '#ebe5d9', back2: '#f4f0e7', left: '#f8f5ed', right: '#ede7db', fold: '#e0d8c8', edge: '#d5cbb9', rib: ribbonColor || '#93a189', ribDark: '#6f7e65' },
-      wrap_kraft: { back: '#b99269', back2: '#cba67e', left: '#d8b48c', right: '#c79f75', fold: '#b2885d', edge: '#9d744a', rib: ribbonColor || '#7e1a3d', ribDark: '#5b102a' },
-      wrap_berry: { back: '#5f102c', back2: '#781739', left: '#8f1d45', right: '#701334', fold: '#550d26', edge: '#46091e', rib: ribbonColor || '#ffdbe4', ribDark: '#e9b2c1' },
-      wrap_sage: { back: '#a9bda9', back2: '#bed0be', left: '#d5e2d4', right: '#c1d2c0', fold: '#adc1ac', edge: '#96ac95', rib: ribbonColor || '#8f1d45', ribDark: '#671230' },
+      wrap_ivory: { back: '#e7e0d2', back2: '#f3efe5', left: '#f7f3ea', right: '#ebe4d6', fold: '#ddd4c3', edge: '#cfc5b2', rib: ribbonColor || '#97a68d', ribDark: '#6f7e65', ribHi: '#b4c2aa' },
+      wrap_kraft: { back: '#b99269', back2: '#cba67e', left: '#d8b48c', right: '#c79f75', fold: '#b2885d', edge: '#9d744a', rib: ribbonColor || '#7e1a3d', ribDark: '#5b102a', ribHi: '#a6335b' },
+      wrap_berry: { back: '#5f102c', back2: '#781739', left: '#8f1d45', right: '#701334', fold: '#550d26', edge: '#46091e', rib: ribbonColor || '#ffdbe4', ribDark: '#d89fb0', ribHi: '#ffffff' },
+      wrap_sage: { back: '#a9bda9', back2: '#bed0be', left: '#d5e2d4', right: '#c1d2c0', fold: '#adc1ac', edge: '#96ac95', rib: ribbonColor || '#8f1d45', ribDark: '#671230', ribHi: '#b43460' },
     };
     const p = palettes[wrap] || palettes.wrap_ivory;
     const rib = ribbonColor || p.rib;
 
     return {
-      back: `<svg viewBox="0 0 300 280" aria-hidden="true">
-        <path d="M18 68 C42 22, 92 8, 150 10 C208 8, 258 22, 282 68 L224 252 L150 274 L76 252 Z" fill="${p.back}" stroke="${p.edge}" stroke-width="1.2"/>
-        <path d="M32 58 C66 18, 114 10, 150 14 C186 10, 234 18, 268 58 L216 246 L150 264 L84 246 Z" fill="${p.back2}" stroke="${p.edge}" stroke-width="1"/>
+      back: `<svg viewBox="0 0 320 300" aria-hidden="true">
+        <path d="M18 82 C44 26, 98 10, 160 12 C222 10, 276 26, 302 82 L240 274 L160 294 L80 274 Z" fill="${p.back}" stroke="${p.edge}" stroke-width="1.2"/>
+        <path d="M36 72 C72 24, 118 14, 160 18 C202 14, 248 24, 284 72 L230 264 L160 282 L90 264 Z" fill="${p.back2}" stroke="${p.edge}" stroke-width="1"/>
+        <!-- Inner soft pleated collar -->
+        <path d="M46 84 C95 62, 225 62, 274 84 L240 164 L80 164 Z" fill="${p.fold}" opacity="0.65"/>
       </svg>`,
-      front: `<svg viewBox="0 0 300 240" aria-hidden="true">
+      front: `<svg viewBox="0 0 320 260" aria-hidden="true">
         <defs>
           <linearGradient id="wl_${u}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${p.left}"/>
+            <stop offset="65%" stop-color="${p.right}"/>
             <stop offset="100%" stop-color="${p.fold}"/>
           </linearGradient>
           <linearGradient id="wr_${u}" x1="1" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="${p.right}"/>
             <stop offset="100%" stop-color="${p.fold}"/>
           </linearGradient>
+          <linearGradient id="rb_${u}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${p.ribHi}" stop-opacity="0.35"/>
+            <stop offset="45%" stop-color="${rib}"/>
+            <stop offset="100%" stop-color="${p.ribDark}"/>
+          </linearGradient>
         </defs>
-        <!-- Left & right diagonal soft paper wrap wings -->
-        <path d="M18 28 C46 58, 96 92, 150 106 L132 192 L82 224 C56 164, 30 98, 18 28 Z" fill="url(#wl_${u})" stroke="${p.edge}" stroke-width="1.1"/>
-        <path d="M282 28 C254 58, 204 92, 150 106 L168 192 L218 224 C244 164, 270 98, 282 28 Z" fill="url(#wr_${u})" stroke="${p.edge}" stroke-width="1.1"/>
-        <!-- Center wrap overlap & bottom flare -->
-        <path d="M62 72 Q150 116 238 72 L192 222 Q150 234 108 222 Z" fill="${p.left}" fill-opacity="0.92" stroke="${p.edge}" stroke-width="1"/>
-        <path d="M98 158 L202 158 L224 226 Q150 238 76 226 Z" fill="${p.right}" opacity="0.72"/>
-        <!-- Soft crease folds -->
-        <path d="M64 88 Q112 126 138 156" stroke="${p.edge}" stroke-width="1.2" opacity="0.65" fill="none"/>
-        <path d="M236 88 Q188 126 162 156" stroke="${p.edge}" stroke-width="1.2" opacity="0.65" fill="none"/>
-        <!-- Satin ribbon tie & bow -->
-        <path d="M104 156 Q150 167 196 156 L193 168 Q150 179 107 168 Z" fill="${rib}"/>
-        <path d="M145 162 C112 142, 92 174, 142 167 Z" fill="${rib}" stroke="${p.ribDark}" stroke-width="0.6" stroke-opacity="0.35"/>
-        <path d="M155 162 C188 142, 208 174, 158 167 Z" fill="${rib}" stroke="${p.ribDark}" stroke-width="0.6" stroke-opacity="0.35"/>
-        <path d="M145 167 C132 192, 118 214, 108 232 L124 234 C132 214, 142 192, 149 169 Z" fill="${rib}" opacity="0.92"/>
-        <path d="M155 167 C168 192, 182 214, 192 232 L176 234 C168 214, 158 192, 151 169 Z" fill="${rib}" opacity="0.86"/>
-        <ellipse cx="150" cy="164" rx="8" ry="7" fill="${rib}" stroke="${p.ribDark}" stroke-width="0.8" stroke-opacity="0.4"/>
+        <!-- Left & right layered florist wrap wings -->
+        <path d="M18 32 C50 68, 102 104, 160 116 L142 210 L86 242 C58 178, 30 106, 18 32 Z" fill="url(#wl_${u})" stroke="${p.edge}" stroke-width="1.1"/>
+        <path d="M302 32 C270 68, 218 104, 160 116 L178 210 L234 242 C262 178, 290 106, 302 32 Z" fill="url(#wr_${u})" stroke="${p.edge}" stroke-width="1.1"/>
+        <!-- Front pleated overlap + soft bottom skirt -->
+        <path d="M62 78 Q160 122 258 78 L206 238 Q160 252 114 238 Z" fill="url(#wl_${u})" fill-opacity="0.94" stroke="${p.edge}" stroke-width="1"/>
+        <path d="M104 170 L216 170 L238 242 Q160 256 82 242 Z" fill="${p.right}" opacity="0.82"/>
+        <path d="M68 92 Q116 130 144 166" stroke="${p.edge}" stroke-width="1.2" opacity="0.6" fill="none"/>
+        <path d="M252 92 Q204 130 176 166" stroke="${p.edge}" stroke-width="1.2" opacity="0.6" fill="none"/>
+        <!-- Satin ribbon collar + realistic draped bow -->
+        <path d="M112 164 Q160 176 208 164 L204 177 Q160 189 116 177 Z" fill="${rib}"/>
+        <path d="M154 170 C118 148, 96 184, 152 176 Z" fill="url(#rb_${u})" stroke="${p.ribDark}" stroke-width="0.6" stroke-opacity="0.4"/>
+        <path d="M166 170 C202 148, 224 184, 168 176 Z" fill="url(#rb_${u})" stroke="${p.ribDark}" stroke-width="0.6" stroke-opacity="0.4"/>
+        <path d="M154 176 C140 202, 126 226, 114 246 L132 249 C142 228, 151 204, 159 178 Z" fill="${rib}"/>
+        <path d="M166 176 C180 202, 194 226, 206 246 L188 249 C178 228, 169 204, 161 178 Z" fill="${p.ribDark}" opacity="0.92"/>
+        <ellipse cx="160" cy="173" rx="9" ry="7.5" fill="${rib}" stroke="${p.ribDark}" stroke-width="0.8" stroke-opacity="0.45"/>
       </svg>`
     };
   }
@@ -210,29 +215,29 @@
       return `<div class="bq-empty">Tap any flower below to start building</div>`;
     }
 
-    // Group into lush concentric dome layers: back (greens & spikes), mid (fillers/secondary), front (focal blooms)
+    // Group into concentric florist dome tiers: back foliage/spikes -> mid blooms -> front focal dome
     const order = { back: 0, mid: 1, front: 2 };
     list.sort((a, b) => (order[a.layer] - order[b.layer]) || (rand() - 0.5));
 
     const n = list.length;
-    const maxSpread = Math.min(36, 14 + n * 1.1) * (0.92 + fullness * 0.08);
+    const maxSpread = Math.min(34, 14 + n * 0.9) * (0.94 + fullness * 0.06);
     const stemEls = list.map((s, idx) => {
       const t = n === 1 ? 0 : (idx / (n - 1)) * 2 - 1;
-      // Golden-spiral vertical arc so stems form a rounded bouquet dome rather than a flat fan
       const domeArc = Math.cos(t * 1.25);
       const layerSpread = s.layer === 'back' ? maxSpread * 1.12 : s.layer === 'mid' ? maxSpread * 0.92 : maxSpread * 0.72;
-      const angle = (t * layerSpread) + (rand() - 0.5) * 10;
-      const xShift = (t * 42) + (rand() - 0.5) * 18;
+      const angle = (t * layerSpread) + (rand() - 0.5) * 9;
+      const xShift = (t * 44) + (rand() - 0.5) * 18;
+      // Tuck blooms tightly right into the upper rim of the wrap so it forms one cohesive lush bouquet
       const yLift = s.layer === 'back'
-        ? -24 - domeArc * 20 - rand() * 14
+        ? -14 - domeArc * 16 - rand() * 12
         : s.layer === 'mid'
-          ? -12 - domeArc * 18 - rand() * 12
-          : 6 - domeArc * 22 + (rand() - 0.5) * 14;
-      const scale = (0.86 + s.height * 0.14) * (0.92 + rand() * 0.12) * fullness;
+          ? 12 - domeArc * 18 + (rand() - 0.5) * 14
+          : 30 - domeArc * 20 + (rand() - 0.5) * 16;
+      const scale = (0.88 + s.height * 0.14) * (0.92 + rand() * 0.12) * fullness;
       const isLast = options.animateId === s.id && idx === list.length - 1;
       const clickAttr = interactive ? ` data-remove-stem="${s.id}" title="Tap to remove ${s.name}"` : '';
       return `<div class="bq-stem bq-layer-${s.layer}${isLast ? ' bq-pop' : ''}${interactive ? ' bq-clickable' : ''}"${clickAttr} style="--a:${angle.toFixed(1)}deg;--x:${xShift.toFixed(1)}px;--y:${yLift.toFixed(1)}px;--sc:${scale.toFixed(3)};--z:${10 + idx}">
-        ${renderStemImg(s.id, { eager: true, sizes: '200px' })}
+        ${renderStemImg(s.id, { eager: true, sizes: '220px' })}
       </div>`;
     }).join('');
 

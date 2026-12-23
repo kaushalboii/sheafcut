@@ -102,9 +102,9 @@
     blush: {
       name: 'Blush',
       wrap: 'wrap_ivory',
-      ribbon: '#93a189',
+      ribbon: '#97a68d',
       seed: 4242,
-      stems: { rose_blush: 7, ranunculus_pink: 3, peony_pink: 3, ranunculus_white: 3, eucalyptus_green: 4 }
+      stems: { rose_blush: 9, ranunculus_pink: 4, peony_pink: 3, ranunculus_white: 2, eucalyptus_green: 4 }
     },
     sunset: {
       name: 'Sunset',
@@ -298,7 +298,6 @@
       <div class="bld-app">
         <div class="bld-top-summary">
           <span>${totalStems} stem${totalStems === 1 ? '' : 's'} · ${fmtMoney(totalINR)}</span>
-          <button type="button" class="bld-expand-pill" data-bld-action="expand" title="Customize all 45 flowers">45 stems ↗</button>
         </div>
         <div class="bld-canvas">
           ${renderBouquetHTML(builderState.recipe, {
